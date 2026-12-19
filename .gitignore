@@ -101,3 +101,8 @@ venv/
 *.swp
 .DS_Store
 *.log
+
+/dist/
+/public/wasm/
+/public/*.task
+/themes/local/
