@@ -38,7 +38,14 @@ units with visible content, no angle brackets or ASCII controls.
   The engine owns spacing, speed and hit detection.
 - **Recipe** has `parts` (1–32) and optional `glb` (1–64 lowercase ASCII
   letters, digits or hyphens followed by .glb, sibling file only).
-  M1 always uses the procedural fallback. Keep private models local.
+  Local packs may provide a self-contained GLB 2.0 under 1 MB with a single
+  mesh and one triangle primitive. Use tightly packed float32 VEC3 positions
+  (up to 20,000 vertices with nonzero extent on all axes), optionally up to
+  60,000 packed uint16 or uint32 indices. Bake transforms. Omit images,
+  external buffers, textures and required extensions. M1 fits the mesh to
+  the recipe bounds, shades it in the first part's color, and falls back
+  to procedural parts on unsupported geometry or missing files. Local models
+  are inlined into the local build. Never share that build.
 - **Part** has `shape` (box, strip, cylinder or cone), `color`, `size`
   [width,height,depth] (minimum 0.01 per axis) and center `position`
   [x,y,z]. Strips glow. Each part must fit inside these world-unit

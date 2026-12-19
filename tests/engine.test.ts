@@ -61,3 +61,24 @@ test('distinct pack visuals do not change simulation', () => {
   assert.ok(a.gate>50)
   assert.deepEqual(a,b)
 })
+
+import { model } from '../src/engine/model'
+test('local GLB renders packed triangle data and rejects external buffers', () => {
+  const fixture = (uri?: string) => {
+    const json = JSON.stringify({asset:{version:'2.0'},buffers:[{byteLength:36,uri}],
+      bufferViews:[{buffer:0,byteLength:36}],
+      accessors:[{bufferView:0,type:'VEC3',count:3,componentType:5126}],
+      meshes:[{primitives:[{attributes:{POSITION:0}}]}]})
+    const size = Math.ceil(json.length/4)*4
+    const binary = Buffer.alloc(size+64,32)
+    const words = new Uint32Array(binary.buffer,binary.byteOffset)
+    words.set([0x46546c67,2,binary.length,size,0x4e4f534a])
+    binary.write(json,20)
+    words.set([36,0x004e4942],5+size/4)
+    new Float32Array(binary.buffer,binary.byteOffset+28+size).set([0,0,0,1,1,0,1,0,1])
+    return 'data:model/gltf-binary;base64,'+binary.toString('base64')
+  }
+  assert.equal(model(fixture(),stage.props,[[0,0,0]])?.geometry.attributes.position.count,3)
+  assert.equal(model(fixture('outside.bin'),stage.props,[[0,0,0]]),undefined)
+  assert.equal(model('data:,bad',stage.props,[[0,0,0]]),undefined)
+})

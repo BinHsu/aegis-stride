@@ -1,3 +1,4 @@
+import { model } from './model'
 import * as T from 'three'
 import type { Hazard, Recipe, Stage } from '../themes/schema'
 
@@ -21,7 +22,11 @@ function batch(parts: Part[]) {
   return group
 }
 
-export function obstacle(stage: Stage, key: Hazard) {
+export function obstacle(stage: Stage, key: Hazard, url?: string) {
+  const offsets = [[0,0,0]]
+  if (key === 'left' || key === 'right') offsets.push([key === 'left' ? 2 : -2,0,0])
+  const mesh = url && model(url,stage.obstacles[key].recipe,offsets)
+  if (mesh) return new T.Group().add(mesh)
   const { parts } = stage.obstacles[key].recipe
   if (key !== 'left' && key !== 'right') return batch(parts)
   return batch([...parts, ...parts.map(p => ({ ...p, position: [
@@ -30,7 +35,9 @@ export function obstacle(stage: Stage, key: Hazard) {
 }
 
 export const loopLength = 120
-export function boulevard(stage: Stage) {
+export function boulevard(stage: Stage, url?: string) {
+  const offsets = Array.from({length:30},(_,i)=>[i%2 ? 5 : -5,0,16-8*Math.floor(i/2)])
+  const mesh = url && model(url,stage.props,offsets)
   const parts: Part[] = []
   const box = (position: number[], size: number[], color: string, lit = false) =>
     parts.push({ shape: lit ? 'strip' : 'box', position, size, color })
@@ -40,7 +47,7 @@ export function boulevard(stage: Stage) {
     for (const sign of [-1,1]) {
       box([sign,.01,z], [.05,.02,4], stage.accent, true)
       box([3*sign,.08,z], [.14,.16,8], stage.accent, true)
-      for (const p of stage.props.parts) {
+      if (!mesh) for (const p of stage.props.parts) {
         const [x,y,d] = p.position
         parts.push({...p, position: [sign*(5+x),y,z+d]})
       }
@@ -50,7 +57,9 @@ export function boulevard(stage: Stage) {
         box([7.48*sign,y,z], [.05,.12,5], stage.accent, true)
     }
   }
-  return batch(parts)
+  const group = batch(parts)
+  if (mesh) group.add(mesh)
+  return group
 }
 
 export function release(group: T.Group) {

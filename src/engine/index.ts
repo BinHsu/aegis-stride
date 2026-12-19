@@ -4,6 +4,10 @@ import type { Stage, ThemePack } from '../themes/schema'
 import { boulevard, loopLength, obstacle, release } from './meshBuilder'
 import { Run } from './simulation'
 
+const assets = import.meta.glob<string>('../../themes/local/*/*.glb', {
+  eager: true, query: '?inline', import: 'default',
+})
+
 export class World {
   private renderer: T.WebGLRenderer
   private scene = new T.Scene()
@@ -72,6 +76,7 @@ export class World {
     const run = this.run
     let stage = this.pack.stages[0]
     for (const chapter of this.pack.stages) if (chapter.start <= elapsedFraction) stage = chapter
+    const asset = (name?: string) => name ? assets[`../../themes/local/${this.pack.id}/${name}`] : undefined
     const changed = stage !== this.stage
     const blend = this.stage ? 1 - Math.exp(-3*dt) : 1
     this.sky.lerp(new T.Color(stage.sky), blend)
@@ -81,15 +86,15 @@ export class World {
       this.stage = stage
       release(this.road)
       release(this.ahead)
-      this.road = boulevard(stage)
-      this.ahead = boulevard(stage)
+      this.road = boulevard(stage, asset(stage.props.glb))
+      this.ahead = boulevard(stage, asset(stage.props.glb))
       this.scene.add(this.road, this.ahead)
     }
     const gate = run.gate
     run.tick(dt, input, stage)
     if (changed || gate !== run.gate) {
       release(this.barrier)
-      this.barrier = obstacle(stage, run.cue)
+      this.barrier = obstacle(stage, run.cue, asset(stage.obstacles[run.cue].recipe.glb))
       this.scene.add(this.barrier)
       this.tone(run.stumble ? 95 : stage.obstacles[run.cue].cue)
     }
