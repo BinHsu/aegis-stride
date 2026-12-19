@@ -1,0 +1,112 @@
+import './style.css'
+import { controls } from './pose'
+import { World } from './engine'
+import { cruise } from './engine/simulation'
+import { parsePack, type ThemePack } from './themes/schema'
+
+const el = <T extends HTMLElement = HTMLElement>(id:string) => document.getElementById(id) as T
+const picker = el<HTMLSelectElement>('theme')
+const packs = new Map<string,ThemePack>()
+const sources = import.meta.glob<string>('../themes/{public,local}/*/pack.json',
+  { eager:true, query:'?raw', import:'default' })
+for (const [path, raw] of Object.entries(sources)) {
+  try {
+    const pack = parsePack(raw,path.split('/').at(-2))
+    if (packs.has(pack.id)) throw Error('Duplicate ID')
+    packs.set(pack.id,pack)
+    picker.add(new Option(pack.title,pack.id))
+  } catch {
+    el('error').textContent = 'Invalid or duplicate pack. Run npm run validate:themes.'
+  }
+}
+
+const preview = el<HTMLCanvasElement>('preview')
+const road = el<HTMLCanvasElement>('road')
+const dialog = document.querySelector('dialog')!
+let session = 0
+async function start(practice:boolean) {
+  const pack = packs.get(picker.value)
+  if (!pack) return
+  const id = ++session
+  const duration = parseInt(el<HTMLSelectElement>('minutes').value) * 60
+  let controller:Awaited<ReturnType<typeof controls>> | undefined
+  let world:World | undefined
+  let summary = ""
+  let frame = 0, elapsed = 0, last = 0, distance = 0, stage = '', hideAt = 0
+  el('home').hidden = true
+  el('play').hidden = false
+  el('error').textContent = ''
+  el('stats').textContent = practice ? 'Practice' : 'Starting local pose engine…'
+  el('help').textContent = practice ? el('keys').textContent :
+    'Run in place · High knees to sprint · Alternate quick steps for one-two · Arms up to glide'
+  el('cue').textContent = ''
+  el('toast').hidden = true
+  preview.hidden = el('recalibrate').hidden = practice
+
+  function finish(results:boolean) {
+    if (id !== session) return
+    session++
+    cancelAnimationFrame(frame)
+    controller?.stop()
+    world?.dispose()
+    el('play').hidden = true
+    el('home').hidden = false
+    if (results && stage) {
+      el('summary').textContent = summary
+      dialog.showModal()
+    }
+  }
+  function fail(error:unknown) {
+    if (id !== session) return
+    finish(false)
+    el('error').textContent = error instanceof DOMException && error.name === 'NotAllowedError'
+      ? 'Camera permission denied. Try Practice or allow camera access.'
+      : 'Unable to start or continue. Check WebGL2 and local assets, or try Practice.'
+  }
+  el('stop').onclick = () => finish(true)
+  el('recalibrate').onclick = () => controller?.recalibrate()
+  window.onpagehide = () => finish(false)
+
+  function tick(now:number) {
+    if (!controller || !world || id !== session) return
+    try {
+      const dt = Math.max(0,(now-last)/1000)
+      last = now
+      const input = controller.read()
+      const status = controller.status()
+      if (!practice && status !== 'Ready') {
+        el('cue').textContent = status
+        el('stats').textContent = 'Calibration · timer paused'
+      } else {
+        elapsed += dt
+        const state = world.update(Math.min(dt,.1),input,distance/(duration*cruise))
+        distance = state.distance
+        if (stage !== state.stage) {
+          stage = state.stage
+          el('toast').textContent = stage
+          hideAt = now+2500
+        }
+        el('toast').hidden = now > hideAt
+        const remaining = Math.max(0,Math.ceil(duration-elapsed))
+        const time = Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0')
+        el('stats').textContent = `${time} · ${Math.floor(distance)} m · ${state.cleared} cleared · ${state.combo} combo`
+        summary = el('stats').textContent ?? ''
+        el('cue').textContent = state.hit ? 'Keep going!' : !input.run ? 'Run to move' :
+          state.cue.replace('_',' ').toUpperCase()
+        Object.assign(road.dataset,{y:state.y,fov:state.fov,lane:input.lane,distance,combo:state.combo})
+        if (!remaining) return finish(true)
+      }
+      frame = requestAnimationFrame(tick)
+    } catch(error) { fail(error) }
+  }
+  try {
+    controller = await controls(practice,preview)
+    if (id !== session) return controller.stop()
+    world = new World(road,pack,el<HTMLInputElement>('reduced').checked)
+    last = performance.now()
+    frame = requestAnimationFrame(tick)
+  } catch(error) { fail(error) }
+}
+el('practice').onclick = () => start(true)
+el('camera').onclick = () => start(false)
+el('again').onclick = () => dialog.close()

@@ -27,7 +27,8 @@ units with visible content, no angle brackets or ASCII controls.
 - **ThemePack** has unique `id` matching the folder (1–64 lowercase ASCII
   letters or digits in groups separated by single hyphens), `title` and
   `stages` (1–24 ordered chapters).
-- **Stage** has `title`, `start` (progress fraction, first 0, strictly
+- **Stage** has `title`, `start` (distance divided by the selected session duration
+  in seconds times 8 m/s, first 0, strictly
   increasing below 1), colors `sky`, `fog`, `track`, `accent`, numeric
   `light` intensity 0.2–3, `props` (one repeated Recipe), and `obstacles`
   with all eight keys below. For the planned M3 `grimm-snow-white-montage`,

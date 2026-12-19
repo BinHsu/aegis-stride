@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:">
+<title>Aegis Stride</title>
+<link rel="icon" href="data:,">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<main id="home">
+<header><b>/// AEGIS STRIDE</b> <span>100% Local — Your camera frames never leave this device</span></header>
+<section>
+<div>
+<small>FIRST-PERSON CARDIO</small>
+<h1>AEGIS<br><em>STRIDE</em></h1>
+<p>Run in place. Dodge the wolf. Beat your streak.</p>
+<label>World<select id="theme"></select></label>
+<div class="options"><label>Duration<select id="minutes"><option>2 min</option><option>5 min</option><option>10 min</option></select></label>
+<label><input type="checkbox" id="reduced"> Reduced motion</label></div>
+<div class="buttons"><button id="camera">Start camera run ➜</button><button id="practice">Practice · No camera</button></div>
+<p role="alert" id="error"></p>
+</div>
+<svg viewBox="0 0 500 500" aria-label="A voxel pig wearing a mirrored racing visor">
+<defs>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#23fff1"/><stop offset=".5" stop-color="#1581dc"/><stop offset=".51" stop-color="#20235c"/><stop offset="1" stop-color="#711596"/></linearGradient>
+<pattern id="city" width="80" height="160" patternUnits="userSpaceOnUse"><path fill="#343176" d="M0 160V26H25V0H50V90H76V160Z"/><path fill="#55e7dd" d="M7 44h6v38H7zM34 15h9v10h-9zM34 34h9v10h-9z"/></pattern>
+</defs>
+<circle fill="#caff39" cx="255" cy="220" r="188"/>
+<path fill="url(#city)" d="M0 153H500V320H0Z"/>
+<path stroke="#654ece" stroke-width="2" d="M0 340H500M0 380H500M0 445H500M250 320L0 500M250 320L120 500M250 320V500M250 320L380 500M250 320L500 500"/>
+<g transform="rotate(-8 240 240)" stroke="#170e34" stroke-width="10" stroke-linejoin="round">
+<path fill="#bd235b" d="M98 190V66H197V165H313V66H415V310L350 390H157V190Z"/>
+<path fill="#ff8094" d="M92 186L147 130H347V385H92Z"/>
+<path fill="#ffadac" d="M92 186L147 130H415L347 186Z"/>
+<path fill="#ff8895" d="M310 175V78H398V145L362 175Z"/>
+<path fill="#ff375e" d="M333 152V102H373V132L352 152Z"/>
+<path fill="url(#glass)" d="M68 195H357L421 163V253L358 310H95L68 282Z"/>
+<path stroke="#c7ffff" stroke-width="12" d="M102 268L148 219M149 268L195 219M257 267L302 219"/>
+<path fill="#ff5377" d="M107 316L141 287H275V363L239 391H107Z"/>
+<path fill="#ff9aaa" d="M107 316H239V391H107Z"/>
+<path stroke-width="19" d="M146 343V369M198 343V369"/>
+</g>
+</svg>
+</section>
+<footer id="keys">Practice · R auto-run · Shift sprint · A/D lean · W/Space jump · X big jump · F glide · S duck · Q then E one-two</footer>
+</main>
+<article hidden id="play">
+<canvas id="road"></canvas>
+<nav><strong id="stats"></strong><button id="recalibrate">Recalibrate</button><button id="stop">Stop</button></nav>
+<div id="toast"></div><div id="cue"></div>
+<canvas id="preview" width="240" height="180"></canvas>
+<footer id="help"></footer>
+</article>
+<dialog><small>RUN RESULTS</small><h2 id="summary"></h2><button id="again">Back to start</button></dialog>
+</body></html>

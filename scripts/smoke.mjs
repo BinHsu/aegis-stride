@@ -1,0 +1,118 @@
+import { chromium } from 'playwright-core'
+import { preview } from 'vite'
+import assert from 'node:assert/strict'
+
+const server = await preview({preview:{host:'127.0.0.1',port:0}})
+const origin = 'http://127.0.0.1:'+server.httpServer.address().port
+const errors = [], requests = []
+let browser
+try {
+  browser = await chromium.launch({channel:'chrome',args:[
+    '--use-fake-device-for-media-stream','--enable-unsafe-swiftshader'
+  ]})
+  const page = await browser.newPage({permissions:['camera']})
+  let phase = 'load'
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{
+    if (m.type() !== 'error') return
+    // MediaPipe writes even informational messages to stderr.
+    if (m.text() === 'INFO: Created TensorFlow Lite XNNPACK delegate for CPU.') console.log(m.text())
+    else errors.push(m.text())
+  })
+  page.on('response',r=>{ if (!r.ok()) errors.push(r.status()+' '+r.url()) })
+  page.on('request',r=>{
+    const {origin:host,pathname} = new URL(r.url())
+    requests.push([phase,pathname])
+    if (host !== origin || r.method() !== 'GET' || !['load','model'].includes(phase)
+      || !/^\/(?:assets\/[^/]+\.(?:css|js)|wasm\/[^/]+\.(?:js|wasm)|pose_landmarker_lite\.task)?$/.test(pathname))
+      errors.push('Unexpected '+r.method()+' '+r.url())
+  })
+  const shot = async name => {
+    if (process.env.SMOKE_DIR) await page.screenshot({path:process.env.SMOKE_DIR+'/'+name+'.png'})
+  }
+  await page.goto(origin, {waitUntil:'networkidle'})
+  assert(await page.getByText(/100% Local/).isVisible())
+  assert(await page.isVisible('#theme'))
+  if (process.env.SMOKE_LOCAL) {
+    await page.selectOption('#theme',process.env.SMOKE_LOCAL)
+    await page.click('#practice')
+    await page.waitForFunction(()=>document.querySelector('#toast').textContent==='Scratch chapter')
+    await page.click('#stop')
+    await page.click('#again')
+    console.log('Local chapter discovered and played')
+  }
+  await page.selectOption('#theme','cyber-three-pigs')
+  await shot('home')
+  phase = 'practice'
+  const wait = async expression => page.waitForFunction(expression,null,{timeout:15000})
+  await page.click('#practice')
+  await wait(()=>+document.querySelector('#road').dataset.distance>1)
+  await page.keyboard.down('a')
+  await page.keyboard.down('s')
+  await wait(()=>{const d=document.querySelector('#road').dataset;return d.lane==='-1' && +d.y<1.2})
+  console.log('Duck / lean',await page.locator('#road').evaluate(c=>({...c.dataset})))
+  await page.keyboard.up('a')
+  await page.keyboard.up('s')
+  await wait(()=>+document.querySelector('#road').dataset.distance>=15)
+  await page.keyboard.press('Space')
+  await wait(()=>{const d=document.querySelector('#road').dataset;return +d.y>2 && +d.fov>73})
+  console.log('Jump',await page.locator('#road').evaluate(c=>({...c.dataset})))
+  await wait(()=>document.querySelector('#road').dataset.combo==='1')
+  assert.match(await page.innerText('#stats'),/1 cleared · 1 combo/)
+  const colors = await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
+    const c=document.createElement('canvas')
+    const ctx=c.getContext('2d')
+    ctx.drawImage(document.querySelector('#road'),0,0,100,100)
+    resolve(new Set(new Uint32Array(ctx.getImageData(0,0,100,100).data.buffer)).size)
+  })))
+  console.log('Canvas colors',colors,await page.innerText('#stats'))
+  assert(colors>20)
+  await shot('game')
+  await page.click('#stop')
+  assert(await page.isVisible('dialog'))
+  await shot('results')
+  await page.click('#again')
+  await page.click('#practice')
+  await wait(()=>document.querySelector('#stats').textContent.includes('0 cleared'))
+  // Advance one animation timestamp past two minutes to exercise the timer boundary.
+  await page.evaluate(()=>{
+    const original = window.requestAnimationFrame.bind(window)
+    window.savedRAF = original
+    window.requestAnimationFrame = callback => original(t=>callback(t+121000))
+  })
+  await page.waitForSelector('dialog[open]')
+  assert.match(await page.innerText('#summary'),/^0:00/)
+  await page.evaluate(()=>{window.requestAnimationFrame = window.savedRAF})
+  await page.click('#again')
+  console.log('Timer completion passed with simulated timestamp')
+  phase = 'model'
+  await page.evaluate(()=>{
+    const devices=navigator.mediaDevices
+    const get=devices.getUserMedia.bind(devices)
+    devices.getUserMedia=async opts=>{
+      window.testStream=await get(opts)
+      return window.testStream
+    }
+  })
+  await page.click('#camera')
+  await wait(()=>document.querySelector('#stats').textContent.includes('Calibration') || document.querySelector('#error').textContent)
+  assert.equal(await page.innerText('#error'),'')
+  phase = 'synthetic'
+  await page.waitForTimeout(1500)
+  assert(await page.evaluate(()=>window.testStream.active))
+  await page.click('#recalibrate')
+  await page.click('#stop')
+  assert(await page.evaluate(()=>!window.testStream.active))
+  await page.evaluate(()=>{
+    navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('Denied','NotAllowedError')}
+  })
+  phase = 'model'
+  await page.click('#camera')
+  await wait(()=>document.querySelector('#error').textContent.includes('denied'))
+  console.log('Repeat, fake camera calibration screen, release and denial passed')
+  assert.deepEqual(errors,[])
+} finally {
+  console.log({requests,errors})
+  await browser?.close()
+  await server.close()
+}

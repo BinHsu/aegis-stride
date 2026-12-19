@@ -1,0 +1,38 @@
+:root{color-scheme:dark;--lime:#caff39;--cyan:#5bffeb;font:16px system-ui;color:white;background:#0b0b1c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 40%,#292253,transparent 60%)}
+main{max-width:1240px;margin:auto;padding:0 5vw}
+main:not([hidden]){display:flex;flex-direction:column;min-height:100dvh}
+header,section,.buttons,.options,nav{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header,footer{font-size:.86rem;padding:1.6rem 0;color:var(--cyan)}
+header{border-bottom:1px solid #ffffff24;flex-wrap:wrap}
+header b,small{font:bold italic 1rem Arial;letter-spacing:.14em;color:var(--lime)}
+section{flex:1;padding:2rem 0}
+section>div{flex:1}
+svg{width:48%;filter:drop-shadow(0 12px 30px #0005)}
+h1{font:italic 1000 clamp(4rem,8vw,8rem)/.81 Arial,sans-serif;letter-spacing:-.085em;margin:1rem 0}
+em{color:var(--lime)}
+p,footer{color:#cbc7e6}
+label{font-weight:600;font-size:.94rem}
+select,button,dialog{font:inherit;padding:.85em 1em;border-radius:.55rem;background:#191930;border:1px solid #535073}
+select{width:100%;display:block;margin:.4rem 0 1rem}
+.options label:first-child,button{flex:1}
+input{accent-color:var(--lime)}
+button{cursor:pointer;font-weight:750}
+button:hover{border-color:var(--cyan);background:#2a2558}
+#camera,#again{background:var(--lime);color:#121020}
+#error{color:#ff98aa}
+article,#road{position:fixed;inset:0;width:100%;height:100%}
+nav,#toast,#cue,article footer,#preview{position:absolute;background:#0b0b1ce6;border-radius:.65rem;padding:.7rem 1rem}
+nav{top:1rem;left:1rem;right:1rem}
+nav button{flex:0;padding:.5rem}
+#stats{flex:1;font-variant-numeric:tabular-nums}
+#toast,#cue,article footer{left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:95%}
+#toast{top:6.5rem;color:var(--cyan)}
+#cue{bottom:18%;color:var(--lime);font:bold italic clamp(1.5rem,3vw,3rem) Arial}
+#preview{right:1rem;top:6.5rem;width:min(20vw,200px)}
+article footer{bottom:1rem}
+dialog{padding:2rem}
+dialog::backdrop{background:#060618dd}
+@media(max-width:850px){svg{width:30%}.buttons{flex-wrap:wrap}nav{font-size:.8rem;gap:.3rem}}
+@media(max-width:650px){section{flex-direction:column-reverse;gap:.2rem}svg{width:36%;position:absolute;right:4vw;top:9rem}section>div{width:100%}#preview{top:28%}#cue{bottom:24%}}
