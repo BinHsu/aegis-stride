@@ -3,6 +3,12 @@
 # Enable once per clone:  git config core.hooksPath .githooks
 set -euo pipefail
 
+private_paths=$(git ls-files -- ':(icase)themes/local')
+if [ -n "$private_paths" ]; then
+  echo "Private themes must stay outside Git"
+  exit 1
+fi
+
 fail=0
 
 # 1. Block .env files being committed

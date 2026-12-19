@@ -17,6 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Reject tracked private packs
+        run: |
+          private_paths=$(git ls-files -- ':(icase)themes/local')
+          if [ -n "$private_paths" ]; then
+            echo "Private themes must stay outside Git"
+            exit 1
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

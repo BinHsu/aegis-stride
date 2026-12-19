@@ -48,3 +48,13 @@
 - **Failure-mode tests:** Disposable files survive declined/EOF confirmation; special
   characters remain literal; the child observes its receipt before acting; logging
   failure prevents child execution; confirmed execution preserves exit status.
+
+## Camera and pack imports (2026-12-19)
+
+Camera frames and pose estimates must remain in memory on the device.
+Request video only after explicit selection. Serve inference assets locally,
+restrict network destinations and stop media tracks when leaving a run.
+Audit requests in browser smoke tests and check camera release on hardware.
+Pack text is untrusted. Parse raw JSON, bound recipes, render labels as text,
+and reject tracked local packs in the hook and hosted CI. Private packs may
+be bundled into local builds. Never publish those builds.

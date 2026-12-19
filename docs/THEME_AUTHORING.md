@@ -1,0 +1,61 @@
+# Build a private chapter pack
+
+Create one UTF-8 file at `themes/local/<slug>/pack.json`. Start with the
+[public example](../themes/public/cyber-three-pigs/pack.json). Run
+`npm run validate:themes`, then restart `npm run dev` and select your title.
+The [parser](../src/themes/schema.ts) also checks data at load time.
+
+## Agent prompt
+
+> Create an original private theme about **a moonlit orchard race**. Read
+> docs/THEME_AUTHORING.md and the public pack. Choose a fresh lowercase slug.
+> Write only themes/local/<slug>/pack.json. Never overwrite existing work,
+> stage files, fetch assets, upload data or change engine code. Use three
+> distinct chapters at 0, 0.33 and 0.66. Vary palette, prop silhouettes,
+> obstacle materials, cue pitches and weights. Make jump heights readable,
+> keep the duck opening clear, show directional arrows on blockers and
+> leave the path through rhythm and sprint gates open. Use original shapes
+> and no brands or protected characters. Run npm run validate:themes,
+> correct your pack until it passes, then report its path and picker title.
+
+## Contract
+
+All objects are closed. All fields are required except `glb`. Colors are
+six-digit hexadecimal strings with a leading #. Titles are 1–80 UTF-16
+units with visible content, no angle brackets or ASCII controls.
+
+- **ThemePack** has unique `id` matching the folder (1–64 lowercase ASCII
+  letters or digits in groups separated by single hyphens), `title` and
+  `stages` (1–24 ordered chapters).
+- **Stage** has `title`, `start` (progress fraction, first 0, strictly
+  increasing below 1), colors `sky`, `fog`, `track`, `accent`, numeric
+  `light` intensity 0.2–3, `props` (one repeated Recipe), and `obstacles`
+  with all eight keys below. For the planned M3 `grimm-snow-white-montage`,
+  each antagonist from the 1812 tale gets a new stage and hazard mix.
+- **Obstacle** has `recipe`, `weight` (relative preference 1–10) and
+  `cue` (synthesized oscillator frequency 80–1600 Hz). Increase weights
+  for demanding actions over successive chapters to shape difficulty.
+  The engine owns spacing, speed and hit detection.
+- **Recipe** has `parts` (1–32) and optional `glb` (1–64 lowercase ASCII
+  letters, digits or hyphens followed by .glb, sibling file only).
+  M1 always uses the procedural fallback. Keep private models local.
+- **Part** has `shape` (box, strip, cylinder or cone), `color`, `size`
+  [width,height,depth] (minimum 0.01 per axis) and center `position`
+  [x,y,z]. Strips glow. Each part must fit inside these world-unit
+  bounds, centered on X and Z with Y measured from the floor.
+
+| Recipe | Width | Y interval | Depth |
+|---|---:|---:|---:|
+| props | 4 | 0–10 | 4 |
+| jump | 6 | 0–0.75 | 1 |
+| big_jump | 6 | 0–1.35 | 1 |
+| duck | 6 | 1.2–3 | 1 |
+| jet | 6 | 0–0.1 | 5 |
+| left, right | 2 | 0–3 | 2 |
+| one_two, sprint | 6 | 0–3 | 1 |
+
+Never commit private packs. Local JSON can enter the browser bundle, so
+keep builds private too. Use data only. Never include scripts, remote URLs,
+personal information or camera frames. Public packs require public-domain
+source material and original art dedicated to the public domain. The
+Cyberpunk Three Little Pigs pack is dedicated under CC0 1.0.
