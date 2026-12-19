@@ -11,7 +11,7 @@ The browser runs MediaPipe locally. Practice works without a camera.
 
 ## Start a run
 
-Use a recent Node.js LTS (22.12+), npm and a desktop browser with WebGL2.
+Use Node.js 24 or 26, npm and a desktop browser with WebGL2.
 
 ```sh
 npm install

@@ -30,7 +30,7 @@ The rows below describe the scaffold as shipped. **Replace them as you replace t
 |---|---|---|
 | `AGENTS.md` | The v2 operating contract: scope, data and consent boundaries, evidence, recoverability and harness maintenance. | Any agent or contributor |
 | `CLAUDE.md` | Claude-specific import, permission-pattern and hook adapter; shared policy stays in AGENTS.md. | Claude Code sessions |
-| `README.md` | What this scaffold is, the 7-practice map from practice to file, and how to specialise it. States no project status by design. | Forkers, first-time readers |
+| `README.md` | Runner setup, privacy, controls, architecture and roadmap. | Forkers, first-time readers |
 | `SECURITY.md` | Security ground rules an agent must not guess at: secrets, untrusted input, external actions, dependencies. Contains `{{placeholders}}` to fill per project. | Reviewers; anyone touching secrets or external systems |
 | `PRODUCT_SENSE.md` | No hidden destruction; routes the confirmation protocol to AGENTS.md and records the v2 supersession. | Tool designers and operators |
 | `.gitignore` | Declares what must never be committed. **Default-deny at the top**: `.*` blocks every dot-path, then a small allowlist (`!.gitignore`, `!.claude/`, `!.githooks/`, `!.github/`, `!.semgrep/`) re-admits the tracked scaffold directories — closes the 14/18-credential-dotfile gap a pure blocklist left open (issue #5). The block's own comments carry the two silent traps: position (`.*` must stay first, last-match-wins) and directory-not-file negation. `/bin/*` ignores build output in that directory; `!/bin/check` allow-lists the agent-policy checker (a negation cannot re-include a file whose *parent directory* is excluded — `AGENTS.md` §7). Adding a new tracked dotfile or dot-directory needs its own `!` line in the same commit. | Anyone adding a file type or dotfile that might carry secrets |
@@ -137,3 +137,31 @@ member, and add its rows here in the same change.
 | `conventions.md` | Navigation to on-demand procedures, not additional policy. | Maintainers |
 | `.agents/skills/harness-maintenance/SKILL.md` | Shared canonical, case, evidence and wrapper maintenance procedures. | Harness maintainer |
 | `tests/test_safe_exec_preview.py` | Temporary-directory tests for argv integrity, refusal, durable logging and execution order. | Wrapper maintainer |
+
+## Browser runner
+
+| Path | Purpose | Reader |
+|---|---|---|
+| `package.json` | Pinned dependencies and project commands. | Developers |
+| `package-lock.json` | Exact dependency graph and integrity hashes. | Maintainers |
+| `tsconfig.json` | Strict TypeScript project settings. | Developers |
+| `index.html` | Browser entry point and session controls. | UI developers |
+| `src/main.ts` | Pack discovery, HUD and session lifecycle. | UI developers |
+| `src/style.css` | Start screen, game overlay and results layout. | UI developers |
+| `src/config/thresholds.ts` | Centralized pose tuning values. | Playtesters |
+| `src/pose/index.ts` | Camera and keyboard adapters, preview and teardown. | Input developers |
+| `src/pose/processor.ts` | Landmark calibration and action classification. | Input developers |
+| `src/engine/index.ts` | Three.js renderer, camera damping, audio and chapter changes. | Engine developers |
+| `src/engine/simulation.ts` | Movement, hazard selection, collisions and scoring. | Engine developers |
+| `src/engine/meshBuilder.ts` | Instanced track sections and obstacle meshes. | Engine developers |
+| `src/engine/model.ts` | Embedded GLB triangle reader and recipe fitting. | Engine developers |
+| `src/themes/schema.ts` | Pack types and validation rules. | Theme authors |
+| `themes/public/cyber-three-pigs/pack.json` | Three-stage public showcase data. | Theme authors |
+| `scripts/assets.mjs` | Prepare local model and runtime assets for inference. | Developers |
+| `scripts/validate.ts` | Validate public and local packs and reject duplicate IDs. | Theme authors |
+| `scripts/smoke.mjs` | Browser gameplay and network checks. | Testers |
+| `tests/engine.test.ts` | Motion, collisions, pacing, theme isolation and model tests. | Testers |
+| `tests/pose.test.ts` | Synthetic landmark action and calibration checks. | Testers |
+| `tests/themes.test.ts` | Valid pack and invalid mutation checks. | Testers |
+| `docs/THEME_AUTHORING.md` | Pack authoring guide and agent prompt. | Theme authors |
+| `docs/DEPENDENCIES.md` | Dependency costs and rationale. | Maintainers |
