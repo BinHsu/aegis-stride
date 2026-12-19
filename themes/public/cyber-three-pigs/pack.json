@@ -1,0 +1,442 @@
+{
+  "id": "cyber-three-pigs",
+  "title": "Cyberpunk Three Little Pigs",
+  "stages": [
+    {
+      "title": "Sector 01 — Straw Neon Strip",
+      "start": 0,
+      "sky": "#271140",
+      "fog": "#ad4862",
+      "track": "#361f42",
+      "accent": "#ffe457",
+      "light": 1,
+      "props": {
+        "parts": [
+          {"shape":"box","size":[1.95,1.2,0.72],"position":[0,0.6,0],"color":"#e49827"},
+          {"shape":"strip","size":[1.94,0.1,0.05],"position":[0,0.6,0.4],"color":"#ffe457"},
+          {"shape":"strip","size":[0.09,1.2,0.05],"position":[-0.5,0.6,0.4],"color":"#ffe457"},
+          {"shape":"cylinder","size":[0.22,4,0.22],"position":[0,2,0],"color":"#ffe457"},
+          {"shape":"strip","size":[4,0.14,0.05],"position":[0,3.9,0.4],"color":"#ffe457"}
+        ]
+      },
+      "obstacles": {
+        "jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.95,0.68,0.72],"position":[-2,0.34,0],"color":"#e49827"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[-2,0.34,0.4],"color":"#ffe457"},
+              {"shape":"strip","size":[0.09,0.68,0.05],"position":[-2.5,0.34,0.4],"color":"#ffe457"},
+              {"shape":"box","size":[1.95,0.68,0.72],"position":[0,0.34,0],"color":"#e49827"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[0,0.34,0.4],"color":"#ffe457"},
+              {"shape":"strip","size":[0.09,0.68,0.05],"position":[-0.5,0.34,0.4],"color":"#ffe457"},
+              {"shape":"box","size":[1.95,0.68,0.72],"position":[2,0.34,0],"color":"#e49827"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[2,0.34,0.4],"color":"#ffe457"},
+              {"shape":"strip","size":[0.09,0.68,0.05],"position":[1.5,0.34,0.4],"color":"#ffe457"}
+            ]
+          },
+          "weight": 5,
+          "cue": 240
+        },
+        "big_jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.95,1.3,0.72],"position":[-2,0.65,0],"color":"#e49827"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[-2,0.65,0.4],"color":"#ffe457"},
+              {"shape":"strip","size":[0.09,1.3,0.05],"position":[-2.5,0.65,0.4],"color":"#ffe457"},
+              {"shape":"box","size":[1.95,1.3,0.72],"position":[0,0.65,0],"color":"#e49827"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[0,0.65,0.4],"color":"#ffe457"},
+              {"shape":"strip","size":[0.09,1.3,0.05],"position":[-0.5,0.65,0.4],"color":"#ffe457"},
+              {"shape":"box","size":[1.95,1.3,0.72],"position":[2,0.65,0],"color":"#e49827"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[2,0.65,0.4],"color":"#ffe457"},
+              {"shape":"strip","size":[0.09,1.3,0.05],"position":[1.5,0.65,0.4],"color":"#ffe457"}
+            ]
+          },
+          "weight": 5,
+          "cue": 290
+        },
+        "jet": {
+          "recipe": {
+            "parts": [
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-2.2],"color":"#ffe457"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-1.6500000000000001],"color":"#ffe457"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-1.1],"color":"#ffe457"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-0.55],"color":"#ffe457"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,0],"color":"#ffe457"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,0.5499999999999998],"color":"#ffe457"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,1.1],"color":"#ffe457"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,1.6500000000000004],"color":"#ffe457"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,2.2],"color":"#ffe457"}
+            ]
+          },
+          "weight": 2,
+          "cue": 340
+        },
+        "duck": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,1.5,0.72],"position":[0,2,0],"color":"#e49827"},
+              {"shape":"strip","size":[6,0.12,0.05],"position":[0,1.32,0.4],"color":"#ffe457"}
+            ]
+          },
+          "weight": 2,
+          "cue": 390
+        },
+        "left": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.72,2,1],"position":[0,1,0],"color":"#e49827"},
+              {"shape":"box","size":[1.1,0.65,0.43],"position":[0,0.84,0.57],"color":"#361f42"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[-0.55,2.27,0],"color":"#e49827"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[-0.48,1.46,0.53],"color":"#ffe457"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[-0.8,0.5,0.48],"color":"#ffe457"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[0.55,2.27,0],"color":"#e49827"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[0.48,1.46,0.53],"color":"#ffe457"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[0.8,0.5,0.48],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.04999999999999999,0.62,0.85],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.2,0.73,0.85],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.45,0.84,0.85],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.2,0.95,0.85],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.04999999999999999,1.06,0.85],"color":"#ffe457"}
+            ]
+          },
+          "weight": 2,
+          "cue": 440
+        },
+        "right": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.72,2,1],"position":[0,1,0],"color":"#e49827"},
+              {"shape":"box","size":[1.1,0.65,0.43],"position":[0,0.84,0.57],"color":"#361f42"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[-0.55,2.27,0],"color":"#e49827"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[-0.48,1.46,0.53],"color":"#ffe457"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[-0.8,0.5,0.48],"color":"#ffe457"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[0.55,2.27,0],"color":"#e49827"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[0.48,1.46,0.53],"color":"#ffe457"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[0.8,0.5,0.48],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.04999999999999999,0.62,0.85],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.2,0.73,0.85],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.45,0.84,0.85],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.2,0.95,0.85],"color":"#ffe457"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.04999999999999999,1.06,0.85],"color":"#ffe457"}
+            ]
+          },
+          "weight": 2,
+          "cue": 490
+        },
+        "one_two": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[0.4,3,0.6],"position":[-2.75,1.5,0],"color":"#e49827"},
+              {"shape":"box","size":[0.4,3,0.6],"position":[2.75,1.5,0],"color":"#e49827"},
+              {"shape":"strip","size":[0.45,0.4,0.05],"position":[-2.75,1,0.4],"color":"#ffe457"},
+              {"shape":"strip","size":[0.45,0.4,0.05],"position":[2.75,2,0.4],"color":"#ffe457"}
+            ]
+          },
+          "weight": 2,
+          "cue": 540
+        },
+        "sprint": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[0.4,3,0.6],"position":[-2.75,1.5,0],"color":"#e49827"},
+              {"shape":"box","size":[0.4,3,0.6],"position":[2.75,1.5,0],"color":"#e49827"},
+              {"shape":"strip","size":[6,0.2,0.05],"position":[0,2.8,0.4],"color":"#ffe457"}
+            ]
+          },
+          "weight": 2,
+          "cue": 590
+        }
+      }
+    },
+    {
+      "title": "Sector 02 — Timber Overpass",
+      "start": 0.33,
+      "sky": "#091838",
+      "fog": "#23607c",
+      "track": "#28313f",
+      "accent": "#47ffea",
+      "light": 1.2,
+      "props": {
+        "parts": [
+          {"shape":"box","size":[0.55,6,0.55],"position":[0,3,0],"color":"#98442a"},
+          {"shape":"box","size":[4,0.5,0.8],"position":[0,5.6,0],"color":"#98442a"},
+          {"shape":"strip","size":[4,0.12,0.05],"position":[0,5.3,0.4],"color":"#47ffea"},
+          {"shape":"box","size":[1.28,1.28,1.28],"position":[0.8,0.64,0.5],"color":"#98442a"},
+          {"shape":"box","size":[1.28,1.28,1.28],"position":[0.8,2,0.5],"color":"#98442a"}
+        ]
+      },
+      "obstacles": {
+        "jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.95,0.68,0.72],"position":[-2,0.34,0],"color":"#98442a"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[-2,0.34,0.4],"color":"#47ffea"},
+              {"shape":"strip","size":[0.09,0.68,0.05],"position":[-2.5,0.34,0.4],"color":"#47ffea"},
+              {"shape":"box","size":[1.95,0.68,0.72],"position":[0,0.34,0],"color":"#98442a"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[0,0.34,0.4],"color":"#47ffea"},
+              {"shape":"strip","size":[0.09,0.68,0.05],"position":[-0.5,0.34,0.4],"color":"#47ffea"},
+              {"shape":"box","size":[1.95,0.68,0.72],"position":[2,0.34,0],"color":"#98442a"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[2,0.34,0.4],"color":"#47ffea"},
+              {"shape":"strip","size":[0.09,0.68,0.05],"position":[1.5,0.34,0.4],"color":"#47ffea"}
+            ]
+          },
+          "weight": 2,
+          "cue": 320
+        },
+        "big_jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.95,1.3,0.72],"position":[-2,0.65,0],"color":"#98442a"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[-2,0.65,0.4],"color":"#47ffea"},
+              {"shape":"strip","size":[0.09,1.3,0.05],"position":[-2.5,0.65,0.4],"color":"#47ffea"},
+              {"shape":"box","size":[1.95,1.3,0.72],"position":[0,0.65,0],"color":"#98442a"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[0,0.65,0.4],"color":"#47ffea"},
+              {"shape":"strip","size":[0.09,1.3,0.05],"position":[-0.5,0.65,0.4],"color":"#47ffea"},
+              {"shape":"box","size":[1.95,1.3,0.72],"position":[2,0.65,0],"color":"#98442a"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[2,0.65,0.4],"color":"#47ffea"},
+              {"shape":"strip","size":[0.09,1.3,0.05],"position":[1.5,0.65,0.4],"color":"#47ffea"}
+            ]
+          },
+          "weight": 2,
+          "cue": 370
+        },
+        "jet": {
+          "recipe": {
+            "parts": [
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-2.2],"color":"#47ffea"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-1.6500000000000001],"color":"#47ffea"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-1.1],"color":"#47ffea"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-0.55],"color":"#47ffea"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,0],"color":"#47ffea"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,0.5499999999999998],"color":"#47ffea"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,1.1],"color":"#47ffea"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,1.6500000000000004],"color":"#47ffea"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,2.2],"color":"#47ffea"}
+            ]
+          },
+          "weight": 5,
+          "cue": 420
+        },
+        "duck": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,1.5,0.72],"position":[0,2,0],"color":"#98442a"},
+              {"shape":"strip","size":[6,0.12,0.05],"position":[0,1.32,0.4],"color":"#47ffea"}
+            ]
+          },
+          "weight": 5,
+          "cue": 470
+        },
+        "left": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.72,2,1],"position":[0,1,0],"color":"#98442a"},
+              {"shape":"box","size":[1.1,0.65,0.43],"position":[0,0.84,0.57],"color":"#28313f"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[-0.55,2.27,0],"color":"#98442a"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[-0.48,1.46,0.53],"color":"#47ffea"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[-0.8,0.5,0.48],"color":"#47ffea"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[0.55,2.27,0],"color":"#98442a"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[0.48,1.46,0.53],"color":"#47ffea"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[0.8,0.5,0.48],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.04999999999999999,0.62,0.85],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.2,0.73,0.85],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.45,0.84,0.85],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.2,0.95,0.85],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.04999999999999999,1.06,0.85],"color":"#47ffea"}
+            ]
+          },
+          "weight": 2,
+          "cue": 520
+        },
+        "right": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.72,2,1],"position":[0,1,0],"color":"#98442a"},
+              {"shape":"box","size":[1.1,0.65,0.43],"position":[0,0.84,0.57],"color":"#28313f"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[-0.55,2.27,0],"color":"#98442a"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[-0.48,1.46,0.53],"color":"#47ffea"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[-0.8,0.5,0.48],"color":"#47ffea"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[0.55,2.27,0],"color":"#98442a"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[0.48,1.46,0.53],"color":"#47ffea"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[0.8,0.5,0.48],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.04999999999999999,0.62,0.85],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.2,0.73,0.85],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.45,0.84,0.85],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.2,0.95,0.85],"color":"#47ffea"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.04999999999999999,1.06,0.85],"color":"#47ffea"}
+            ]
+          },
+          "weight": 2,
+          "cue": 570
+        },
+        "one_two": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[0.4,3,0.6],"position":[-2.75,1.5,0],"color":"#98442a"},
+              {"shape":"box","size":[0.4,3,0.6],"position":[2.75,1.5,0],"color":"#98442a"},
+              {"shape":"strip","size":[0.45,0.4,0.05],"position":[-2.75,1,0.4],"color":"#47ffea"},
+              {"shape":"strip","size":[0.45,0.4,0.05],"position":[2.75,2,0.4],"color":"#47ffea"}
+            ]
+          },
+          "weight": 2,
+          "cue": 620
+        },
+        "sprint": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[0.4,3,0.6],"position":[-2.75,1.5,0],"color":"#98442a"},
+              {"shape":"box","size":[0.4,3,0.6],"position":[2.75,1.5,0],"color":"#98442a"},
+              {"shape":"strip","size":[6,0.2,0.05],"position":[0,2.8,0.4],"color":"#47ffea"}
+            ]
+          },
+          "weight": 2,
+          "cue": 670
+        }
+      }
+    },
+    {
+      "title": "Sector 03 — Brick Citadel",
+      "start": 0.66,
+      "sky": "#170c28",
+      "fog": "#842039",
+      "track": "#26253b",
+      "accent": "#ff3854",
+      "light": 1.4,
+      "props": {
+        "parts": [
+          {"shape":"box","size":[3,8,2],"position":[0,4,0],"color":"#566483"},
+          {"shape":"cone","size":[3,2,2],"position":[0,8,0],"color":"#566483"},
+          {"shape":"strip","size":[0.27,8,0.24],"position":[0,4,1.1],"color":"#ff3854"}
+        ]
+      },
+      "obstacles": {
+        "jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.95,0.68,0.72],"position":[-2,0.34,0],"color":"#566483"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[-2,0.34,0.4],"color":"#ff3854"},
+              {"shape":"strip","size":[0.09,0.68,0.05],"position":[-2.5,0.34,0.4],"color":"#ff3854"},
+              {"shape":"box","size":[1.95,0.68,0.72],"position":[0,0.34,0],"color":"#566483"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[0,0.34,0.4],"color":"#ff3854"},
+              {"shape":"strip","size":[0.09,0.68,0.05],"position":[-0.5,0.34,0.4],"color":"#ff3854"},
+              {"shape":"box","size":[1.95,0.68,0.72],"position":[2,0.34,0],"color":"#566483"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[2,0.34,0.4],"color":"#ff3854"},
+              {"shape":"strip","size":[0.09,0.68,0.05],"position":[1.5,0.34,0.4],"color":"#ff3854"}
+            ]
+          },
+          "weight": 2,
+          "cue": 400
+        },
+        "big_jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.95,1.3,0.72],"position":[-2,0.65,0],"color":"#566483"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[-2,0.65,0.4],"color":"#ff3854"},
+              {"shape":"strip","size":[0.09,1.3,0.05],"position":[-2.5,0.65,0.4],"color":"#ff3854"},
+              {"shape":"box","size":[1.95,1.3,0.72],"position":[0,0.65,0],"color":"#566483"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[0,0.65,0.4],"color":"#ff3854"},
+              {"shape":"strip","size":[0.09,1.3,0.05],"position":[-0.5,0.65,0.4],"color":"#ff3854"},
+              {"shape":"box","size":[1.95,1.3,0.72],"position":[2,0.65,0],"color":"#566483"},
+              {"shape":"strip","size":[1.94,0.1,0.05],"position":[2,0.65,0.4],"color":"#ff3854"},
+              {"shape":"strip","size":[0.09,1.3,0.05],"position":[1.5,0.65,0.4],"color":"#ff3854"}
+            ]
+          },
+          "weight": 2,
+          "cue": 450
+        },
+        "jet": {
+          "recipe": {
+            "parts": [
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-2.2],"color":"#ff3854"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-1.6500000000000001],"color":"#ff3854"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-1.1],"color":"#ff3854"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,-0.55],"color":"#ff3854"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,0],"color":"#ff3854"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,0.5499999999999998],"color":"#ff3854"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,1.1],"color":"#ff3854"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,1.6500000000000004],"color":"#ff3854"},
+              {"shape":"strip","size":[6,0.08,0.22],"position":[0,0.04,2.2],"color":"#ff3854"}
+            ]
+          },
+          "weight": 2,
+          "cue": 500
+        },
+        "duck": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,1.5,0.72],"position":[0,2,0],"color":"#566483"},
+              {"shape":"strip","size":[6,0.12,0.05],"position":[0,1.32,0.4],"color":"#ff3854"}
+            ]
+          },
+          "weight": 2,
+          "cue": 550
+        },
+        "left": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.72,2,1],"position":[0,1,0],"color":"#566483"},
+              {"shape":"box","size":[1.1,0.65,0.43],"position":[0,0.84,0.57],"color":"#26253b"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[-0.55,2.27,0],"color":"#566483"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[-0.48,1.46,0.53],"color":"#ff3854"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[-0.8,0.5,0.48],"color":"#ff3854"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[0.55,2.27,0],"color":"#566483"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[0.48,1.46,0.53],"color":"#ff3854"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[0.8,0.5,0.48],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.04999999999999999,0.62,0.85],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.2,0.73,0.85],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.45,0.84,0.85],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.2,0.95,0.85],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.04999999999999999,1.06,0.85],"color":"#ff3854"}
+            ]
+          },
+          "weight": 5,
+          "cue": 600
+        },
+        "right": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.72,2,1],"position":[0,1,0],"color":"#566483"},
+              {"shape":"box","size":[1.1,0.65,0.43],"position":[0,0.84,0.57],"color":"#26253b"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[-0.55,2.27,0],"color":"#566483"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[-0.48,1.46,0.53],"color":"#ff3854"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[-0.8,0.5,0.48],"color":"#ff3854"},
+              {"shape":"cone","size":[0.64,0.86,0.8],"position":[0.55,2.27,0],"color":"#566483"},
+              {"shape":"strip","size":[0.57,0.14,0.1],"position":[0.48,1.46,0.53],"color":"#ff3854"},
+              {"shape":"cylinder","size":[0.38,0.9,0.4],"position":[0.8,0.5,0.48],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.04999999999999999,0.62,0.85],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.2,0.73,0.85],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.45,0.84,0.85],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[0.2,0.95,0.85],"color":"#ff3854"},
+              {"shape":"strip","size":[0.29,0.11,0.1],"position":[-0.04999999999999999,1.06,0.85],"color":"#ff3854"}
+            ]
+          },
+          "weight": 5,
+          "cue": 650
+        },
+        "one_two": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[0.4,3,0.6],"position":[-2.75,1.5,0],"color":"#566483"},
+              {"shape":"box","size":[0.4,3,0.6],"position":[2.75,1.5,0],"color":"#566483"},
+              {"shape":"strip","size":[0.45,0.4,0.05],"position":[-2.75,1,0.4],"color":"#ff3854"},
+              {"shape":"strip","size":[0.45,0.4,0.05],"position":[2.75,2,0.4],"color":"#ff3854"}
+            ]
+          },
+          "weight": 2,
+          "cue": 700
+        },
+        "sprint": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[0.4,3,0.6],"position":[-2.75,1.5,0],"color":"#566483"},
+              {"shape":"box","size":[0.4,3,0.6],"position":[2.75,1.5,0],"color":"#566483"},
+              {"shape":"strip","size":[6,0.2,0.05],"position":[0,2.8,0.4],"color":"#ff3854"}
+            ]
+          },
+          "weight": 2,
+          "cue": 750
+        }
+      }
+    }
+  ]
+}
