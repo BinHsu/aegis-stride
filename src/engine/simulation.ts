@@ -24,6 +24,7 @@ export class Run {
   speed = 0
   cleared = 0
   combo = 0
+  bestCombo = 0
   stumble = 0
   gate = 18
   cue: Hazard = 'jump'
@@ -64,6 +65,7 @@ export class Run {
     if (this.grace) {
       this.cleared++
       this.combo++
+      this.bestCombo = Math.max(this.bestCombo, this.combo)
     } else {
       this.combo = 0
       this.stumble = .65

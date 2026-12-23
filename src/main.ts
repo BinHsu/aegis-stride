@@ -43,9 +43,36 @@ async function start(practice:boolean) {
   el('toast').hidden = true
   preview.hidden = el('recalibrate').hidden = practice
 
+  let paused = document.hidden, muted = false, inferenceHz:number | undefined
+  const pause = el('pause'), mute = el('mute')
+  function setPaused(value:boolean) {
+    paused = value || document.hidden
+    pause.textContent = paused ? 'Resume' : 'Pause'
+    last = performance.now()
+  }
+  function shortcut(event:KeyboardEvent) {
+    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return
+    if (event.code === 'KeyP' || event.code === 'Escape') setPaused(!paused)
+  }
+  function visibility() {
+    if (document.hidden) setPaused(true)
+  }
+  setPaused(paused)
+  pause.onclick = () => setPaused(!paused)
+  mute.setAttribute('aria-pressed','false')
+  mute.onclick = () => {
+    muted = !muted
+    mute.setAttribute('aria-pressed',String(muted))
+    world?.setMuted(muted)
+  }
+  window.addEventListener('keydown',shortcut)
+  document.addEventListener('visibilitychange',visibility)
+
   function finish(results:boolean) {
     if (id !== session) return
     session++
+    window.removeEventListener('keydown',shortcut)
+    document.removeEventListener('visibilitychange',visibility)
     cancelAnimationFrame(frame)
     controller?.stop()
     world?.dispose()
@@ -70,16 +97,21 @@ async function start(practice:boolean) {
   function tick(now:number) {
     if (!controller || !world || id !== session) return
     try {
+      if (paused) {
+        frame = requestAnimationFrame(tick)
+        return
+      }
       const dt = Math.max(0,(now-last)/1000)
       last = now
-      const input = controller.read()
+      const input = controller.read(inferenceHz)
       const status = controller.status()
       if (!practice && status !== 'Ready') {
         el('cue').textContent = status
         el('stats').textContent = 'Calibration · timer paused'
       } else {
-        elapsed += dt
-        const state = world.update(Math.min(dt,.1),input,distance/(duration*cruise))
+        elapsed += Math.min(dt,.1)
+        const state = world.update(dt,input,distance/(duration*cruise))
+        inferenceHz = state.inferenceHz
         distance = state.distance
         if (stage !== state.stage) {
           stage = state.stage
@@ -90,10 +122,10 @@ async function start(practice:boolean) {
         const remaining = Math.max(0,Math.ceil(duration-elapsed))
         const time = Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0')
         el('stats').textContent = `${time} · ${Math.floor(distance)} m · ${state.cleared} cleared · ${state.combo} combo`
-        summary = el('stats').textContent ?? ''
+        summary = el('stats').textContent + ' · Best combo ' + state.bestCombo
         el('cue').textContent = state.hit ? 'Keep going!' : !input.run ? 'Run to move' :
           state.cue.replace('_',' ').toUpperCase()
-        Object.assign(road.dataset,{y:state.y,fov:state.fov,lane:input.lane,distance,combo:state.combo})
+        Object.assign(road.dataset,{scale:state.scale,y:state.y,fov:state.fov,lane:input.lane,distance,combo:state.combo})
         if (!remaining) return finish(true)
       }
       frame = requestAnimationFrame(tick)
@@ -103,6 +135,7 @@ async function start(practice:boolean) {
     controller = await controls(practice,preview)
     if (id !== session) return controller.stop()
     world = new World(road,pack,el<HTMLInputElement>('reduced').checked)
+    world.setMuted(muted)
     last = performance.now()
     frame = requestAnimationFrame(tick)
   } catch(error) { fail(error) }

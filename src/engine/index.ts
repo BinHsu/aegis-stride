@@ -2,6 +2,7 @@ import * as T from 'three'
 import type { Input } from '../pose/processor'
 import type { Stage, ThemePack } from '../themes/schema'
 import { boulevard, loopLength, obstacle, release } from './meshBuilder'
+import { FramePacer } from './framePacer'
 import { Run } from './simulation'
 
 const assets = import.meta.glob<string>('../../themes/local/*/*.glb', {
@@ -22,8 +23,8 @@ export class World {
   private run = new Run()
   private audio = typeof AudioContext === 'undefined' ? null : new AudioContext()
   private velocity = 0
-  private ratio = Math.min(1.5, devicePixelRatio)
-  private frameTime = 1/60
+  private pacer = new FramePacer(devicePixelRatio)
+  private muted = false
   private lines = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({
     color: 0xffffff, transparent: true, opacity: .35,
   }))
@@ -46,7 +47,7 @@ export class World {
 
   private tone(hz: number) {
     const ctx = this.audio
-    if (!ctx) return
+    if (!ctx || this.muted) return
     const oscillator = ctx.createOscillator(), gain = ctx.createGain()
     oscillator.frequency.value = hz
     gain.gain.value = .07
@@ -56,12 +57,11 @@ export class World {
     oscillator.stop(ctx.currentTime + .26)
   }
 
-  private resize(dt: number) {
-    this.frameTime += (dt - this.frameTime) * .05
-    // Protect inference time on sustained slow frames.
-    this.ratio = T.MathUtils.clamp(this.ratio + (this.frameTime > .021 ? -.02 :
-      this.frameTime < .017 ? .002 : 0), .65, Math.min(1.5, devicePixelRatio))
-    const scale = Math.round(this.ratio * 10) / 10
+  setMuted(muted: boolean) {
+    this.muted = muted
+  }
+
+  private resize(scale: number) {
     const width = Math.max(1, Math.round(this.canvas.clientWidth * scale))
     const height = Math.max(1, Math.round(this.canvas.clientHeight * scale))
     if (width !== this.canvas.width || height !== this.canvas.height)
@@ -71,8 +71,11 @@ export class World {
   }
 
   update(dt: number, input: Input, elapsedFraction: number) {
-    this.resize(dt)
-    dt = Math.min(.1, dt)
+    const spike = dt > .25
+    dt = Math.max(0, Math.min(.1, dt))
+    if (!spike) this.pacer.step(dt)
+    const { scale, inferenceHz } = this.pacer
+    this.resize(scale)
     const run = this.run
     let stage = this.pack.stages[0]
     for (const chapter of this.pack.stages) if (chapter.start <= elapsedFraction) stage = chapter
@@ -122,6 +125,7 @@ export class World {
     camera.updateProjectionMatrix()
     this.renderer.render(this.scene, camera)
     return {
+      scale, inferenceHz, bestCombo: run.bestCombo,
       distance: run.distance, cleared: run.cleared, combo: run.combo, y: camera.position.y,
       fov: camera.fov, stage: stage.title, cue: run.cue, hit: run.stumble > 0,
     }
