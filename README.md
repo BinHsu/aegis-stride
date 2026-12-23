@@ -34,6 +34,11 @@ moving the camera. In Practice, auto-run starts enabled.
 | Duck / glide | S or down / F |
 | One-two | Q then E, or 1 then 2 |
 
+Choose `cyber-three-pigs` for three neon city chapters or
+`grimm-snow-white-montage` for four chapters from the deep forest to
+the glass casket. The Grimm pack draws on the 1812 tale. Its original
+geometry and pack data are dedicated to the public domain under CC0 1.0.
+
 ## Make a world
 
 Give your agent the [authoring prompt](docs/THEME_AUTHORING.md) with your

@@ -157,6 +157,7 @@ member, and add its rows here in the same change.
 | `src/engine/model.ts` | Embedded GLB triangle reader and recipe fitting. | Engine developers |
 | `src/themes/schema.ts` | Pack types and validation rules. | Theme authors |
 | `themes/public/cyber-three-pigs/pack.json` | Three-stage public showcase data. | Theme authors |
+| `themes/public/grimm-snow-white-montage/pack.json` | Four-stage Grimm montage with procedural scenery and cues. | Theme authors |
 | `scripts/assets.mjs` | Prepare local model and runtime assets for inference. | Developers |
 | `scripts/validate.ts` | Validate public and local packs and reject duplicate IDs. | Theme authors |
 | `scripts/smoke.mjs` | Browser gameplay and network checks. | Testers |
