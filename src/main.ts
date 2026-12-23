@@ -37,8 +37,12 @@ async function start(practice:boolean) {
   el('play').hidden = false
   el('error').textContent = ''
   el('stats').textContent = practice ? 'Practice' : 'Starting local pose engine…'
-  el('help').textContent = practice ? el('keys').textContent :
+  const mode = el<HTMLInputElement>('seated').checked ? 'seated' : 'standing'
+  const help = el('help')
+  const instructions = practice ? el('keys').textContent : mode === 'seated' ?
+    'Pump arms to run · Lean to steer · Dip to duck · Raise both hands to jump · Spread arms to glide' :
     'Run in place · High knees to sprint · Alternate quick steps for one-two · Arms up to glide'
+  help.textContent = instructions
   el('cue').textContent = ''
   el('toast').hidden = true
   preview.hidden = el('recalibrate').hidden = practice
@@ -74,6 +78,8 @@ async function start(practice:boolean) {
       last = now
       const input = controller.read()
       const status = controller.status()
+      const guidance = controller.hint() || instructions
+      if (help.textContent !== guidance) help.textContent = guidance
       if (!practice && status !== 'Ready') {
         el('cue').textContent = status
         el('stats').textContent = 'Calibration · timer paused'
@@ -100,7 +106,7 @@ async function start(practice:boolean) {
     } catch(error) { fail(error) }
   }
   try {
-    controller = await controls(practice,preview)
+    controller = await controls(practice,preview,mode)
     if (id !== session) return controller.stop()
     world = new World(road,pack,el<HTMLInputElement>('reduced').checked)
     last = performance.now()

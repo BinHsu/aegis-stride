@@ -1,5 +1,5 @@
 import { thresholds as t } from '../config/thresholds'
-import { Processor, idle, visible, type Input, type Joint } from './processor'
+import { Processor, idle, visible, type Input, type Joint, type Mode } from './processor'
 export type { Input }
 
 function keyboard() {
@@ -41,6 +41,7 @@ function keyboard() {
       }
     },
     status:() => 'Practice',
+    hint:() => '',
     recalibrate:reset,
     stop() {
       window.removeEventListener('keydown',down)
@@ -67,7 +68,7 @@ function draw(canvas:HTMLCanvasElement,p:Joint[]) {
   ctx.stroke()
 }
 
-export async function controls(practice:boolean,preview:HTMLCanvasElement) {
+export async function controls(practice:boolean,preview:HTMLCanvasElement,mode:Mode = 'standing') {
   if (practice) return keyboard()
   const {FilesetResolver,PoseLandmarker} = await import('@mediapipe/tasks-vision')
   const model = await PoseLandmarker.createFromOptions(
@@ -94,7 +95,7 @@ export async function controls(practice:boolean,preview:HTMLCanvasElement) {
     stop()
     throw error
   }
-  let processor = new Processor()
+  let processor = new Processor(mode)
   let result = idle()
   let last = -Infinity, frame = -1
   return {
@@ -113,8 +114,9 @@ export async function controls(practice:boolean,preview:HTMLCanvasElement) {
     },
     stop,
     status:() => processor.status,
+    hint:() => processor.hint,
     recalibrate() {
-      processor = new Processor()
+      processor = new Processor(mode)
       result = idle()
     }
   }
