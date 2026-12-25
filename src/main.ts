@@ -21,11 +21,11 @@ for (const [path, raw] of Object.entries(sources)) {
 
 function describe() {
   const pack = packs.get(picker.value)
-  const pigs = pack?.id === 'cyber-three-pigs'
-  el('tagline').textContent = pigs ? 'Run in place. Dodge the wolf. Beat your streak.' :
+  const city = pack?.stages[0].backdrop !== 'forest'
+  el('tagline').textContent = pack?.id === 'cyber-three-pigs' ? 'Run in place. Dodge the wolf. Beat your streak.' :
     'Run through ' + (pack?.stages[0].title ?? 'your world') + '. Beat your streak.'
-  el('pig').style.display = pigs ? '' : 'none'
-  el('landscape').style.display = pigs ? 'none' : ''
+  el('pig').style.display = city ? '' : 'none'
+  el('landscape').style.display = city ? 'none' : ''
 }
 picker.onchange = describe
 describe()

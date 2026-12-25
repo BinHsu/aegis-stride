@@ -29,6 +29,30 @@ test('standing still and same-side lifts cannot start a run',()=>{
   for (let i=2100;i<=3000;i+=100)
     assert.deepEqual(p.sample(pose(0,0,0.08),i),idle())
 })
+test('flickering knee visibility cannot turn opposite fixed lifts into steps',()=>{
+  const p = calibrated()
+  const points = pose(0,0,0.08)
+  points[16].y = 0.4
+  for (const [i,visibility] of [1,0,1,0,1,0,1,1,1].entries()) {
+    Object.assign(points[25],{visibility})
+    assert.deepEqual(p.sample(points,2100+i*225),idle())
+  }
+})
+
+test('arm pumps sustain cadence through isolated knee sightings until knees recover',()=>{
+  const p = calibrated()
+  for (let i=0;i<6;i++) {
+    const points = pose()
+    Object.assign(points[25],{visibility:i%2})
+    points[15+i%2].y = 0.4
+    const input = p.sample(points,2100+i*225)
+    assert.equal(input.run,i>=1)
+    assert.equal(input.sprint,i>=3)
+  }
+  assert.deepEqual(p.sample(pose(0,0,0.08),3450),idle())
+  assert.ok(p.sample(pose(0,0,-0.08),3675).run)
+})
+
 test('cadence separates steady, paired and sprint steps and expires at rest',()=>{
   const p = calibrated()
   const step = (i:number,s:number)=>p.sample(pose(0,0,s*0.08),i)

@@ -76,6 +76,8 @@ try {
   custom.id = 'in-memory-test'
   await upload(Buffer.from(JSON.stringify(custom)))
   assert.equal(await page.inputValue('#theme'),custom.id)
+  assert(await page.isVisible('#pig'))
+  assert(await page.isHidden('#landscape'))
   await page.click('#practice')
   await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('0 cleared'))
   await page.click('#stop')
@@ -127,6 +129,19 @@ try {
   })
   assert.equal(await page.innerText('#pause'),'Resume')
   assert(await page.isVisible('#paused'))
+  const frozen = await page.evaluate(async ()=>{
+    const road = document.querySelector('#road')
+    const stats = document.querySelector('#stats')
+    const snapshots = [[road.dataset.distance,stats.textContent]]
+    for (let i=0;i<10;i++) {
+      await new Promise(requestAnimationFrame)
+      snapshots.push([road.dataset.distance,stats.textContent])
+    }
+    return snapshots
+  })
+  for (const snapshot of frozen) assert.deepEqual(snapshot,frozen[0])
+  await page.click('#pause')
+  await page.waitForFunction(d=>+document.querySelector('#road').dataset.distance>+d,frozen[0][0])
   await page.click('#stop')
   assert(await page.isVisible('dialog'))
   assert.match(await page.innerText('#summary'),/Best combo 1/)

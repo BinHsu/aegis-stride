@@ -39,6 +39,8 @@ export class Processor {
   private baseline?: { hip:number; width:number; height:number; offset:number }
   private steps:number[] = []
   private side = 0
+  private arms = false
+  private hadKnees = true
   private wings?:number
   private until = { jump:-Infinity, big:-Infinity, jet:-Infinity, pair:-Infinity }
   private previous = idle()
@@ -50,6 +52,12 @@ export class Processor {
     this.status = this.framing = this.seated ? 'Frame shoulders and wrists' : 'Frame shoulders, hips and knees'
   }
 
+  private resetCadence() {
+    this.steps = []
+    this.side = 0
+    this.until.pair = -Infinity
+  }
+
   sample(p:readonly Joint[], now:number): Input {
     const [l,r,a,b,h,k,u,v] = [11,12,15,16,23,24,25,26].map(i => p[i])
     const lost = now - this.last > t.frameGap
@@ -57,8 +65,8 @@ export class Processor {
       this.wings = undefined
       this.lowered = -Infinity
       this.hint = ''
-      this.steps = []
-      this.side = 0
+      this.hadKnees = true
+      this.resetCadence()
       this.previous = idle()
       if (!this.calibrated) this.baseline = undefined
     }
@@ -141,8 +149,14 @@ export class Processor {
       if (raised || rise >= t.bigJumpHipRise) this.until.big = now+t.bigHold
     }
 
+    // Fall back immediately, but require two consecutive sightings to return to knees.
+    const arms = this.seated || !knees || !this.hadKnees
+    this.hadKnees = knees
+    if (arms !== this.arms) {
+      this.resetCadence()
+      this.arms = arms
+    }
     this.steps = this.steps.filter(time => now-time <= t.cadenceWindow)
-    const arms = this.seated || !knees
     const delta = !arms ? (u.y-v.y)/base.height :
       inFrame(a) && inFrame(b) ? (a.y-b.y)/base.width : 0
     const lift = arms ? t.pumpLift : t.kneeLift
