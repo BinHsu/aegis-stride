@@ -12,6 +12,23 @@ on:
 # what was missing, rather than passing quietly.
 
 jobs:
+  game:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run validate:themes
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
   security:
     runs-on: ubuntu-latest
     steps:

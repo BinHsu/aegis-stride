@@ -72,8 +72,8 @@ export async function controls(practice:boolean,preview:HTMLCanvasElement,mode:M
   if (practice) return keyboard()
   const {FilesetResolver,PoseLandmarker} = await import('@mediapipe/tasks-vision')
   const model = await PoseLandmarker.createFromOptions(
-    await FilesetResolver.forVisionTasks('/wasm'),
-    {baseOptions:{modelAssetPath:'/pose_landmarker_lite.task'},runningMode:'VIDEO'}
+    await FilesetResolver.forVisionTasks(import.meta.env.BASE_URL+'wasm'),
+    {baseOptions:{modelAssetPath:import.meta.env.BASE_URL+'pose_landmarker_lite.task'},runningMode:'VIDEO'}
   )
   const video = document.createElement('video')
   video.muted = true

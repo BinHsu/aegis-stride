@@ -4,6 +4,7 @@
   "stages": [
     {
       "title": "Huntsman's Deep Forest",
+      "backdrop": "forest",
       "start": 0.0,
       "sky": "#102f37",
       "fog": "#5c9285",
@@ -187,6 +188,7 @@
     },
     {
       "title": "The Peddler's Stay-Lace",
+      "backdrop": "forest",
       "start": 0.25,
       "sky": "#feb774",
       "fog": "#d78b72",
@@ -383,6 +385,7 @@
     },
     {
       "title": "The Poisoned Comb",
+      "backdrop": "forest",
       "start": 0.5,
       "sky": "#281740",
       "fog": "#895299",
@@ -566,6 +569,7 @@
     },
     {
       "title": "The Half-Red Apple Pass",
+      "backdrop": "forest",
       "start": 0.75,
       "sky": "#9acafa",
       "fog": "#d6f2ff",

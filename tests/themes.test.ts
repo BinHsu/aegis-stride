@@ -56,3 +56,12 @@ for (const [name, mutate] of Object.entries(mutations)) {
     assert.throws(()=>parsePack(JSON.stringify(pack)), /Invalid/)
   })
 }
+
+test('city fallback remains optional and unknown backdrops fail at the stage',()=>{
+  const pack = parsePack(raw)
+  delete pack.stages[0].backdrop
+  assert.equal(parsePack(JSON.stringify(pack)).stages[0].backdrop,undefined)
+  Object.assign(pack.stages[0],{backdrop:'remote'})
+  assert.throws(()=>parsePack(JSON.stringify(pack)),/stages\[0\]\.backdrop/)
+  assert.ok(parsePack(grimm).stages.every(stage=>stage.backdrop === 'forest'))
+})

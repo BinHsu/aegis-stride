@@ -5,6 +5,11 @@ Create one UTF-8 file at `themes/local/<slug>/pack.json`. Start with the
 `npm run validate:themes`, then restart `npm run dev` and select your title.
 The [parser](../src/themes/schema.ts) also checks data at load time.
 
+To try a JSON file without restarting, use **Open private pack**. The picker
+validates in memory, uses procedural parts instead of loading sibling files
+and forgets imported packs on reload. Use a unique ID. To test a subpath,
+run `APP_BASE=/aegis-stride/ npm run build` and preview with the same base.
+
 ## Agent prompt
 
 > Create an original private theme about **a moonlit orchard race**. Read
@@ -20,19 +25,18 @@ The [parser](../src/themes/schema.ts) also checks data at load time.
 
 ## Contract
 
-All objects are closed. All fields are required except `glb`. Colors are
+All objects are closed. All fields are required except `glb` and stage `backdrop` (either `city`, the default, or `forest`). Colors are
 six-digit hexadecimal strings with a leading #. Titles are 1–80 UTF-16
 units with visible content, no angle brackets or ASCII controls.
 
 - **ThemePack** has unique `id` matching the folder (1–64 lowercase ASCII
   letters or digits in groups separated by single hyphens), `title` and
   `stages` (1–24 ordered chapters).
-- **Stage** has `title`, `start` (distance divided by the selected session duration
-  in seconds times 8 m/s, first 0, strictly
+- **Stage** has `title`, `start` (elapsed fraction of active session time, first 0, strictly
   increasing below 1), colors `sky`, `fog`, `track`, `accent`, numeric
   `light` intensity 0.2–3, `props` (one repeated Recipe), and `obstacles`
-  with all eight keys below. For the planned M3 `grimm-snow-white-montage`,
-  each antagonist from the 1812 tale gets a new stage and hazard mix.
+  with all eight keys below. The shipped M3 `grimm-snow-white-montage`
+  uses forest backdrops. Each antagonist from the 1812 tale gets a new stage and hazard mix.
 - **Obstacle** has `recipe`, `weight` (relative preference 1–10) and
   `cue` (synthesized oscillator frequency 80–1600 Hz). Increase weights
   for demanding actions over successive chapters to shape difficulty.

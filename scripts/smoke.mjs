@@ -1,16 +1,31 @@
-import { chromium } from 'playwright-core'
+import { readFileSync } from 'node:fs'
+import { chromium, webkit } from 'playwright-core'
 import { preview } from 'vite'
 import assert from 'node:assert/strict'
 
 const server = await preview({preview:{host:'127.0.0.1',port:0}})
 const origin = 'http://127.0.0.1:'+server.httpServer.address().port
+const base = server.config.base
 const errors = [], requests = []
 let browser
 try {
-  browser = await chromium.launch({channel:'chrome',args:[
+  browser = process.env.WEBKIT ? await webkit.launch() : await chromium.launch({channel:'chrome',args:[
     '--use-fake-device-for-media-stream','--enable-unsafe-swiftshader'
   ]})
-  const page = await browser.newPage({permissions:['camera']})
+  const page = await browser.newPage(process.env.WEBKIT ? {} : {permissions:['camera']})
+  await page.addInitScript(()=>{
+    window.tones = []
+    const create = AudioContext.prototype.createOscillator
+    AudioContext.prototype.createOscillator = function() {
+      const oscillator = create.call(this)
+      const start = oscillator.start.bind(oscillator)
+      oscillator.start = (...args)=>{
+        window.tones.push({frequency:oscillator.frequency.value, state:this.state})
+        return start(...args)
+      }
+      return oscillator
+    }
+  })
   let phase = 'load'
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{
@@ -19,18 +34,18 @@ try {
     if (m.text() === 'INFO: Created TensorFlow Lite XNNPACK delegate for CPU.') console.log(m.text())
     else errors.push(m.text())
   })
-  page.on('response',r=>{ if (!r.ok()) errors.push(r.status()+' '+r.url()) })
+  page.on('response',r=>{ if (!r.ok() && r.status() !== 304) errors.push(r.status()+' '+r.url()) })
   page.on('request',r=>{
     const {origin:host,pathname} = new URL(r.url())
     requests.push([phase,pathname])
-    if (host !== origin || r.method() !== 'GET' || !['load','model'].includes(phase)
-      || !/^\/(?:assets\/[^/]+\.(?:css|js)|wasm\/[^/]+\.(?:js|wasm)|pose_landmarker_lite\.task)?$/.test(pathname))
+    if (!pathname.startsWith(base) || host !== origin || r.method() !== 'GET' || !['load','model'].includes(phase)
+      || !/^\/(?:assets\/[^/]+\.(?:css|js)|wasm\/[^/]+\.(?:js|wasm)|pose_landmarker_lite\.task)?$/.test(pathname.slice(base.length-1)))
       errors.push('Unexpected '+r.method()+' '+r.url())
   })
   const shot = async name => {
     if (process.env.SMOKE_DIR) await page.screenshot({path:process.env.SMOKE_DIR+'/'+name+'.png'})
   }
-  await page.goto(origin, {waitUntil:'networkidle'})
+  await page.goto(origin+base, {waitUntil:'networkidle'})
   assert(await page.getByText(/100% Local/).isVisible())
   assert(await page.isVisible('#theme'))
   if (process.env.SMOKE_LOCAL) {
@@ -54,6 +69,19 @@ try {
   const options = await page.locator('#theme option').evaluateAll(items=>items.map(item=>item.value))
   for (const id of ['cyber-three-pigs','grimm-snow-white-montage']) assert.ok(options.includes(id),id)
   phase = 'practice'
+  const upload = buffer => page.setInputFiles('#file',{name:'pack.json',mimeType:'application/json',buffer})
+  await upload(Buffer.from('{}'))
+  assert.match(await page.innerText('#error'),/Invalid id/)
+  const custom = JSON.parse(readFileSync('themes/public/cyber-three-pigs/pack.json'))
+  custom.id = 'in-memory-test'
+  await upload(Buffer.from(JSON.stringify(custom)))
+  assert.equal(await page.inputValue('#theme'),custom.id)
+  assert(await page.isVisible('#pig'))
+  assert(await page.isHidden('#landscape'))
+  await page.click('#practice')
+  await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('0 cleared'))
+  await page.click('#stop')
+  await page.click('#again')
   await page.selectOption('#theme','grimm-snow-white-montage')
   await page.click('#practice')
   await page.locator('#toast').filter({hasText:/^Huntsman's Deep Forest$/}).waitFor()
@@ -65,6 +93,11 @@ try {
   const wait = async expression => page.waitForFunction(expression,null,{timeout:15000})
   await page.click('#practice')
   await wait(()=>+document.querySelector('#road').dataset.distance>1)
+  await page.setViewportSize({width:1080,height:700})
+  await wait(()=>{
+    const c=document.querySelector('#road')
+    return Math.abs(c.width-c.clientWidth*c.dataset.scale)<=1 && Math.abs(c.height-c.clientHeight*c.dataset.scale)<=1
+  })
   await page.keyboard.down('a')
   await page.keyboard.down('s')
   await wait(()=>{const d=document.querySelector('#road').dataset;return d.lane==='-1' && +d.y<1.2})
@@ -79,6 +112,36 @@ try {
   assert.match(await page.innerText('#stats'),/1 cleared · 1 combo/)
   await checkCanvas()
   await shot('game')
+  await wait(()=>window.tones.some(t=>t.frequency===880 && t.state==='running'))
+  await page.click('#mute')
+  assert.equal(await page.innerText('#mute'),'Unmute')
+  const toneCount = await page.evaluate(()=>window.tones.length)
+  await wait(()=>+document.querySelector('#road').dataset.distance>54)
+  assert.equal(await page.evaluate(()=>window.tones.length),toneCount)
+  await page.click('#mute')
+  await wait(()=>window.tones.at(-1).frequency===95)
+  await page.waitForFunction(n=>window.tones.length>=n+2,toneCount)
+  await page.evaluate(()=>{
+    Object.defineProperty(document,'hidden',{configurable:true,value:true})
+    document.dispatchEvent(new Event('visibilitychange'))
+    delete document.hidden
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  assert.equal(await page.innerText('#pause'),'Resume')
+  assert(await page.isVisible('#paused'))
+  const frozen = await page.evaluate(async ()=>{
+    const road = document.querySelector('#road')
+    const stats = document.querySelector('#stats')
+    const snapshots = [[road.dataset.distance,stats.textContent]]
+    for (let i=0;i<10;i++) {
+      await new Promise(requestAnimationFrame)
+      snapshots.push([road.dataset.distance,stats.textContent])
+    }
+    return snapshots
+  })
+  for (const snapshot of frozen) assert.deepEqual(snapshot,frozen[0])
+  await page.click('#pause')
+  await page.waitForFunction(d=>+document.querySelector('#road').dataset.distance>+d,frozen[0][0])
   await page.click('#stop')
   assert(await page.isVisible('dialog'))
   assert.match(await page.innerText('#summary'),/Best combo 1/)
@@ -146,14 +209,20 @@ try {
   await page.click('#again')
   console.log('Reduced motion, pause, mute, render scale and timer passed')
   phase = 'model'
-  await page.evaluate(()=>{
+  await page.evaluate(synthetic=>{
     const devices=navigator.mediaDevices
     const get=devices.getUserMedia.bind(devices)
-    devices.getUserMedia=async opts=>{
-      window.testStream=await get(opts)
+    MediaDevices.prototype.getUserMedia=async opts=>{
+      if (synthetic) {
+        const canvas=document.createElement('canvas')
+        const ctx=canvas.getContext('2d')
+        window.testStream=canvas.captureStream(30)
+        const timer=setInterval(()=>ctx.fillRect(0,0,10,10),33)
+        window.testStream.addEventListener('inactive',()=>clearInterval(timer))
+      } else window.testStream=await get(opts)
       return window.testStream
     }
-  })
+  },!!process.env.WEBKIT)
   await page.click('#camera')
   await wait(()=>document.querySelector('#stats').textContent.includes('Calibration') || document.querySelector('#error').textContent)
   assert.equal(await page.innerText('#error'),'')
@@ -164,7 +233,7 @@ try {
   await page.click('#stop')
   assert(await page.evaluate(()=>!window.testStream.active))
   await page.evaluate(()=>{
-    navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('Denied','NotAllowedError')}
+    MediaDevices.prototype.getUserMedia=async()=>{throw new DOMException('Denied','NotAllowedError')}
   })
   phase = 'model'
   await page.click('#camera')
