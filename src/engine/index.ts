@@ -21,7 +21,8 @@ export class World {
   private barrier = new T.Group()
   private stage?: Stage
   private run = new Run()
-  private audio = typeof AudioContext === 'undefined' ? null : new AudioContext()
+  private success = 0
+  private cueDelay = 0
   private velocity = 0
   private pacer = new FramePacer(devicePixelRatio)
   private muted = false
@@ -29,7 +30,7 @@ export class World {
     color: 0xffffff, transparent: true, opacity: .35,
   }))
 
-  constructor(private canvas: HTMLCanvasElement, private pack: ThemePack, private reduced: boolean) {
+  constructor(private canvas: HTMLCanvasElement, private pack: ThemePack, private reduced: boolean, private audio?: AudioContext) {
     this.renderer = new T.WebGLRenderer({canvas, powerPreference:'high-performance'})
     this.scene.background = this.sky
     this.scene.fog = this.fog
@@ -95,11 +96,22 @@ export class World {
     }
     const gate = run.gate
     run.tick(dt, input, stage)
+    this.success = Math.max(0, this.success - dt)
+    if (gate !== run.gate && !run.stumble) this.success = .55
     if (changed || gate !== run.gate) {
       release(this.barrier)
       this.barrier = obstacle(stage, run.cue, asset(stage.obstacles[run.cue].recipe.glb))
       this.scene.add(this.barrier)
-      this.tone(run.stumble ? 95 : stage.obstacles[run.cue].cue)
+      if (gate !== run.gate) {
+        this.tone(run.stumble ? 95 : 880)
+        this.cueDelay = .3
+      } else {
+        this.cueDelay = 0
+        this.tone(stage.obstacles[run.cue].cue)
+      }
+    } else if (this.cueDelay > 0) {
+      this.cueDelay -= dt
+      if (this.cueDelay <= 0) this.tone(stage.obstacles[run.cue].cue)
     }
     this.road.position.z = run.distance % loopLength
     this.ahead.position.z = this.road.position.z - loopLength
@@ -127,7 +139,7 @@ export class World {
     return {
       scale, inferenceHz, bestCombo: run.bestCombo,
       distance: run.distance, cleared: run.cleared, combo: run.combo, y: camera.position.y,
-      fov: camera.fov, stage: stage.title, cue: run.cue, hit: run.stumble > 0,
+      fov: camera.fov, stage: stage.title, cue: run.cue, hit: run.stumble > 0, success: this.success > 0,
     }
   }
 
@@ -138,6 +150,5 @@ export class World {
     this.lines.geometry.dispose()
     this.lines.material.dispose()
     this.renderer.dispose()
-    void this.audio?.close()
   }
 }

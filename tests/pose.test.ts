@@ -113,8 +113,13 @@ test('cropped knees give a temporary hint without blocking standing controls',()
   points[25].y = 1.05
   assert.equal(p.sample(points,2100).lane,1)
   assert.equal(p.status,'Ready')
-  assert.equal(p.hint,'Step back so knees are visible')
-  p.sample(pose(),2200)
+  assert.match(p.hint,/pump arms/)
+  points[15].y = .3
+  assert.equal(p.sample(points,2150).run,false)
+  points[15].y = .6
+  points[16].y = .3
+  assert.ok(p.sample(points,2350).run)
+  p.sample(pose(),2450)
   assert.equal(p.hint,'')
 })
 

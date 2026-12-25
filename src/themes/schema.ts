@@ -8,6 +8,7 @@ export type Part = {
 }
 export type Recipe = { glb?: string; parts: Part[] }
 export type Stage = {
+  backdrop?: 'city' | 'forest'
   title: string
   start: number
   sky: string
@@ -35,13 +36,13 @@ function fields(value: unknown, keys: readonly string[], path: string): asserts 
     Object.keys(value).every(key => keys.includes(key)), path)
 }
 function range(value: unknown, min: number, max: number, path: string): asserts value is number {
-  requireField(typeof value === 'number' && value >= min && value <= max, path)
+  requireField(typeof value === 'number' && value >= min && value <= max, path + ' (expected number from ' + min + ' to ' + max + ')')
 }
 function title(value: unknown, path: string) {
   requireField(typeof value === 'string' && value.trim() && value.length <= 80 && !/[<>\x00-\x1f]/.test(value), path)
 }
 function color(value: unknown, path: string) {
-  requireField(typeof value === 'string' && /^#[a-f\d]{6}$/i.test(value), path)
+  requireField(typeof value === 'string' && /^#[a-f\d]{6}$/i.test(value), path + ' (expected #RRGGBB)')
 }
 function geometry(value: unknown, kind: keyof typeof envelopes, path: string) {
   fields(value, ['glb','parts'], path)
@@ -58,8 +59,8 @@ function geometry(value: unknown, kind: keyof typeof envelopes, path: string) {
       part.size.length === 3 && part.position.length === 3, key)
     for (const [axis,[min,max]] of limits.entries()) {
       const size = part.size[axis]
-      range(size, .01, max-min, key + '.size')
-      range(part.position[axis], min + size/2 - 1e-8, max - size/2 + 1e-8, key + '.position')
+      range(size, .01, max-min, key + '.size[' + axis + ']')
+      range(part.position[axis], min + size/2 - 1e-8, max - size/2 + 1e-8, key + '.position[' + axis + ']')
     }
   }
 }
@@ -68,16 +69,18 @@ export function parsePack(raw: string, folder?: string): ThemePack {
   const pack: unknown = JSON.parse(raw)
   fields(pack, ['id','title','stages'], 'pack')
   requireField(typeof pack.id === 'string' && pack.id.length <= 64 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(pack.id)
-    && (folder === undefined || folder === pack.id), 'id')
+    && (folder === undefined || folder === pack.id), 'id (expected lowercase slug matching folder)')
   title(pack.title, 'title')
   requireField(Array.isArray(pack.stages) && pack.stages.length >= 1 && pack.stages.length <= 24, 'stages')
   let previous = -1
   for (const [index, stage] of pack.stages.entries()) {
     const key = `stages[${index}]`
-    fields(stage, ['title','start','sky','fog','track','accent','light','props','obstacles'], key)
+    fields(stage, ['backdrop','title','start','sky','fog','track','accent','light','props','obstacles'], key)
+    if ('backdrop' in stage) requireField(stage.backdrop === 'city' || stage.backdrop === 'forest',
+      key + '.backdrop (expected city or forest)')
     title(stage.title, key + '.title')
     range(stage.start, 0, 1, key + '.start')
-    requireField(index === 0 ? stage.start === 0 : stage.start > previous && stage.start < 1, key + '.start')
+    requireField(index === 0 ? stage.start === 0 : stage.start > previous && stage.start < 1, key + '.start (begin at 0, then increase strictly below 1)')
     previous = stage.start
     range(stage.light, .2, 3, key + '.light')
     for (const field of ['sky','fog','track','accent']) color(stage[field], key + '.' + field)

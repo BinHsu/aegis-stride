@@ -52,6 +52,14 @@ export function boulevard(stage: Stage, url?: string) {
         parts.push({...p, position: [sign*(5+x),y,z+d]})
       }
       const height = 4 + ((i*17 + sign*3 + 13) % 11)
+      if (stage.backdrop === 'forest') {
+        box([sign*10,height/4,z], [1,height/2,1], stage.track)
+        for (const y of [.5,.75]) parts.push({
+          shape:'cone', size:[7,height*.7,7], position:[10*sign,height*y,z],
+          color:y === .5 ? stage.track : stage.fog
+        })
+        continue
+      }
       box([10*sign,height/2-1,z], [5,height,7], stage.track)
       for (let y = 1; y < height-1; y += 2)
         box([7.48*sign,y,z], [.05,.12,5], stage.accent, true)

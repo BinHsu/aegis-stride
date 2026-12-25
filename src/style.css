@@ -37,3 +37,10 @@ dialog{padding:2rem}
 dialog::backdrop{background:#060618dd}
 @media(max-width:850px){svg{width:30%}.buttons{flex-wrap:wrap}nav{font-size:.8rem;gap:.3rem;flex-wrap:wrap}#stats{flex-basis:100%}}
 @media(max-width:650px){section{flex-direction:column-reverse;gap:.2rem}svg{width:36%;position:absolute;right:4vw;top:9rem}section>div{width:100%}#preview{top:28%}#cue{bottom:24%}}
+#open{margin-left:.8rem;padding:.4rem .7rem;font-size:.9rem}
+.buttons{margin-top:1rem}
+section>div{min-width:0;overflow-wrap:anywhere}
+#paused{position:absolute;inset:40% 0 auto;text-align:center;font:bold 2rem system-ui;background:#0b0b1cee;padding:1rem}
+#toast{max-width:54%;overflow-wrap:anywhere}
+#cue:empty{display:none}
+@media(max-height:800px){section{padding:.6rem 0}header,footer{padding:.8rem 0}}

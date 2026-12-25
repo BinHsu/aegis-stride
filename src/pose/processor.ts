@@ -106,7 +106,7 @@ export class Processor {
     this.calibrated = true
     this.status = 'Ready'
     const knees = inFrame(u) && inFrame(v)
-    this.hint = !this.seated && !knees ? 'Step back so knees are visible' : ''
+    this.hint = !this.seated && !knees ? 'Step back to show knees or pump arms to run' : ''
     const base = this.baseline
     const rise = (base.hip-hip)/base.height
     const lean = (offset-base.offset)/base.width
@@ -142,8 +142,10 @@ export class Processor {
     }
 
     this.steps = this.steps.filter(time => now-time <= t.cadenceWindow)
-    const delta = this.seated ? (a.y-b.y)/base.width : knees ? (u.y-v.y)/base.height : 0
-    const lift = this.seated ? t.pumpLift : t.kneeLift
+    const arms = this.seated || !knees
+    const delta = !arms ? (u.y-v.y)/base.height :
+      inFrame(a) && inFrame(b) ? (a.y-b.y)/base.width : 0
+    const lift = arms ? t.pumpLift : t.kneeLift
     const gap = now-(this.steps.at(-1) ?? -Infinity)
     if (Math.abs(delta) >= lift && gap >= t.debounce &&
         (gap > t.idle || Math.sign(delta) !== this.side)) {

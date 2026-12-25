@@ -144,6 +144,7 @@ member, and add its rows here in the same change.
 |---|---|---|
 | `package.json` | Pinned dependencies and project commands. | Developers |
 | `package-lock.json` | Exact dependency graph and integrity hashes. | Maintainers |
+| `vite.config.ts` | Static deployment base and Three.js chunk boundaries. | Developers |
 | `tsconfig.json` | Strict TypeScript project settings. | Developers |
 | `index.html` | Browser entry point and session controls. | UI developers |
 | `src/main.ts` | Pack discovery, HUD and session lifecycle. | UI developers |
@@ -161,6 +162,7 @@ member, and add its rows here in the same change.
 | `themes/public/grimm-snow-white-montage/pack.json` | Four-stage Grimm montage with procedural scenery and cues. | Theme authors |
 | `scripts/assets.mjs` | Prepare local model and runtime assets for inference. | Developers |
 | `scripts/validate.ts` | Validate public and local packs and reject duplicate IDs. | Theme authors |
+| `scripts/visual.mjs` | Local dev visual matrix for both public packs using simulated seated input. | Testers |
 | `scripts/smoke.mjs` | Browser gameplay and network checks. | Testers |
 | `tests/framePacer.test.ts` | Frame pacing and spike recovery tests. | Testers |
 | `tests/engine.test.ts` | Motion, collisions, pacing, theme isolation and model tests. | Testers |

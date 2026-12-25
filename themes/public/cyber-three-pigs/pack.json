@@ -4,6 +4,7 @@
   "stages": [
     {
       "title": "Sector 01 — Straw Neon Strip",
+      "backdrop": "city",
       "start": 0,
       "sky": "#271140",
       "fog": "#ad4862",
@@ -150,6 +151,7 @@
     },
     {
       "title": "Sector 02 — Timber Overpass",
+      "backdrop": "city",
       "start": 0.33,
       "sky": "#091838",
       "fog": "#23607c",
@@ -296,6 +298,7 @@
     },
     {
       "title": "Sector 03 — Brick Citadel",
+      "backdrop": "city",
       "start": 0.66,
       "sky": "#170c28",
       "fog": "#842039",

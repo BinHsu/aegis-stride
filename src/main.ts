@@ -1,7 +1,6 @@
 import './style.css'
 import { controls } from './pose'
 import { World } from './engine'
-import { cruise } from './engine/simulation'
 import { parsePack, type ThemePack } from './themes/schema'
 
 const el = <T extends HTMLElement = HTMLElement>(id:string) => document.getElementById(id) as T
@@ -20,6 +19,38 @@ for (const [path, raw] of Object.entries(sources)) {
   }
 }
 
+function describe() {
+  const pack = packs.get(picker.value)
+  const pigs = pack?.id === 'cyber-three-pigs'
+  el('tagline').textContent = pigs ? 'Run in place. Dodge the wolf. Beat your streak.' :
+    'Run through ' + (pack?.stages[0].title ?? 'your world') + '. Beat your streak.'
+  el('pig').style.display = pigs ? '' : 'none'
+  el('landscape').style.display = pigs ? 'none' : ''
+}
+picker.onchange = describe
+describe()
+
+const file = el<HTMLInputElement>('file')
+el('open').onclick = () => file.click()
+file.onchange = async () => {
+  const selected = file.files?.[0]
+  file.value = ''
+  if (!selected) return
+  try {
+    if (selected.size > 2_000_000) throw Error('Choose a pack under 2 MB.')
+    const pack = parsePack(await selected.text())
+    if (packs.has(pack.id)) throw Error('Duplicate ID. Choose a unique pack slug.')
+    packs.set(pack.id,pack)
+    picker.add(new Option(pack.title,pack.id))
+    picker.value = pack.id
+    describe()
+    el('error').textContent = ''
+  } catch (error) {
+    el('error').textContent = error instanceof SyntaxError ? 'Invalid JSON. Check quotes and commas.' :
+      error instanceof Error ? error.message : 'Cannot read pack.'
+  }
+}
+
 const preview = el<HTMLCanvasElement>('preview')
 const road = el<HTMLCanvasElement>('road')
 const dialog = document.querySelector('dialog')!
@@ -30,9 +61,11 @@ async function start(practice:boolean) {
   const id = ++session
   const duration = parseInt(el<HTMLSelectElement>('minutes').value) * 60
   let controller:Awaited<ReturnType<typeof controls>> | undefined
+  let audio:AudioContext | undefined
   let world:World | undefined
   let summary = ""
   let frame = 0, elapsed = 0, last = 0, distance = 0, stage = '', hideAt = 0
+  road.style.visibility = 'hidden'
   el('home').hidden = true
   el('play').hidden = false
   el('error').textContent = ''
@@ -51,6 +84,7 @@ async function start(practice:boolean) {
   const pause = el('pause'), mute = el('mute')
   function setPaused(value:boolean) {
     paused = value || document.hidden
+    el('paused').hidden = !paused
     pause.textContent = paused ? 'Resume' : 'Pause'
     last = performance.now()
   }
@@ -63,10 +97,12 @@ async function start(practice:boolean) {
   }
   setPaused(paused)
   pause.onclick = () => setPaused(!paused)
+  mute.textContent = 'Mute'
   mute.setAttribute('aria-pressed','false')
   mute.onclick = () => {
     muted = !muted
     mute.setAttribute('aria-pressed',String(muted))
+    mute.textContent = muted ? 'Unmute' : 'Mute'
     world?.setMuted(muted)
   }
   window.addEventListener('keydown',shortcut)
@@ -80,6 +116,7 @@ async function start(practice:boolean) {
     cancelAnimationFrame(frame)
     controller?.stop()
     world?.dispose()
+    void audio?.close()
     el('play').hidden = true
     el('home').hidden = false
     if (results && stage) {
@@ -112,11 +149,13 @@ async function start(practice:boolean) {
       const guidance = controller.hint() || instructions
       if (help.textContent !== guidance) help.textContent = guidance
       if (!practice && status !== 'Ready') {
+        road.style.visibility = 'hidden'
         el('cue').textContent = status
         el('stats').textContent = 'Calibration · timer paused'
       } else {
+        road.style.visibility = 'visible'
         elapsed += Math.min(dt,.1)
-        const state = world.update(dt,input,distance/(duration*cruise))
+        const state = world.update(dt,input,elapsed/duration)
         inferenceHz = state.inferenceHz
         distance = state.distance
         if (stage !== state.stage) {
@@ -129,7 +168,7 @@ async function start(practice:boolean) {
         const time = Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0')
         el('stats').textContent = `${time} · ${Math.floor(distance)} m · ${state.cleared} cleared · ${state.combo} combo`
         summary = el('stats').textContent + ' · Best combo ' + state.bestCombo
-        el('cue').textContent = state.hit ? 'Keep going!' : !input.run ? 'Run to move' :
+        el('cue').textContent = state.hit ? 'Stumble · Keep going!' : state.success ? 'Clear!' : !input.run ? 'Run to move' :
           state.cue.replace('_',' ').toUpperCase()
         Object.assign(road.dataset,{scale:state.scale,y:state.y,fov:state.fov,lane:input.lane,distance,combo:state.combo})
         if (!remaining) return finish(true)
@@ -138,9 +177,13 @@ async function start(practice:boolean) {
     } catch(error) { fail(error) }
   }
   try {
+    if (typeof AudioContext !== 'undefined') {
+      audio = new AudioContext()
+      void audio.resume().catch(() => { /* Audio may be disabled by browser policy. */ })
+    }
     controller = await controls(practice,preview,mode)
     if (id !== session) return controller.stop()
-    world = new World(road,pack,el<HTMLInputElement>('reduced').checked)
+    world = new World(road,pack,el<HTMLInputElement>('reduced').checked,audio)
     world.setMuted(muted)
     last = performance.now()
     frame = requestAnimationFrame(tick)
