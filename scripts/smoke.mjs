@@ -81,21 +81,70 @@ try {
   await shot('game')
   await page.click('#stop')
   assert(await page.isVisible('dialog'))
+  assert.match(await page.innerText('#summary'),/Best combo 1/)
   await shot('results')
   await page.click('#again')
+  await page.check('#reduced')
   await page.click('#practice')
   await wait(()=>document.querySelector('#stats').textContent.includes('0 cleared'))
-  // Advance one animation timestamp past two minutes to exercise the timer boundary.
-  await page.evaluate(()=>{
-    const original = window.requestAnimationFrame.bind(window)
-    window.savedRAF = original
-    window.requestAnimationFrame = callback => original(t=>callback(t+121000))
-  })
-  await page.waitForSelector('dialog[open]')
-  assert.match(await page.innerText('#summary'),/^0:00/)
-  await page.evaluate(()=>{window.requestAnimationFrame = window.savedRAF})
+  await page.keyboard.down('Shift')
+  await page.keyboard.press('Space')
+  await wait(()=>+document.querySelector('#road').dataset.y>2)
+  const road = page.locator('#road')
+  assert.equal(await road.getAttribute('data-fov'),'72')
+  await page.keyboard.up('Shift')
+  const scale = Number(await road.getAttribute('data-scale'))
+  assert(scale>=.65 && scale<=1.5)
+  await page.click('#pause')
+  assert.equal(await page.innerText('#pause'),'Resume')
+  const distance = await road.getAttribute('data-distance')
+  const stats = await page.innerText('#stats')
+  for (const pressed of ['true','false']) {
+    await page.click('#mute')
+    assert.equal(await page.getAttribute('#mute','aria-pressed'),pressed)
+  }
+  await page.waitForTimeout(1100)
+  assert.equal(await road.getAttribute('data-distance'),distance)
+  assert.equal(await page.innerText('#stats'),stats)
+  await page.keyboard.press('p')
+  assert.equal(await page.innerText('#pause'),'Pause')
+  await page.waitForFunction(d=>+document.querySelector('#road').dataset.distance>+d,distance)
+  await page.waitForFunction(time=>document.querySelector('#stats').textContent.split(' ')[0]!==time,stats.split(' ')[0])
+  await page.keyboard.press('Escape')
+  assert.equal(await page.innerText('#pause'),'Resume')
+  await page.click('#stop')
   await page.click('#again')
-  console.log('Timer completion passed with simulated timestamp')
+
+  // Drive the full two minutes with bounded steps after a single large stall.
+  const timer = await page.evaluate(async ()=>{
+    const road = document.querySelector('#road')
+    const original = window.requestAnimationFrame
+    let next
+    window.requestAnimationFrame = callback => { next = callback; return 0 }
+    road.style.width = road.style.height = '16px'
+    try {
+      document.querySelector('#practice').click()
+      await new Promise(resolve=>setTimeout(resolve,0))
+      let now = performance.now()+121000
+      next(now)
+      const afterSpike = document.querySelector('#stats').textContent
+      let frames = 0
+      while (!document.querySelector('dialog').open && frames < 1202) {
+        next(now += 100)
+        frames++
+      }
+      return {afterSpike,frames}
+    } finally {
+      window.requestAnimationFrame = original
+      road.style.width = road.style.height = ''
+    }
+  })
+  assert.match(timer.afterSpike,/^2:00/)
+  assert(timer.frames >= 1199 && timer.frames <= 1200)
+  assert(await page.isVisible('dialog'))
+  assert.match(await page.innerText('#summary'),/^0:00/)
+  await page.click('#again')
+  console.log('Reduced motion, pause, mute, render scale and timer passed')
   phase = 'model'
   await page.evaluate(()=>{
     const devices=navigator.mediaDevices

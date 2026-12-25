@@ -40,6 +40,7 @@ test('a collision breaks a real streak and speed recovers', () => {
   assert.equal(run.combo,1)
   for (let i=0;i<400 && !run.stumble;i++) run.tick(1/60,jogging,stage)
   assert.equal(run.combo,0)
+  assert.equal(run.bestCombo,1)
   assert.ok(run.speed < cruise)
   const before = run.distance
   for (let i=0;i<60;i++) run.tick(1/60,jogging,stage)

@@ -99,9 +99,9 @@ export async function controls(practice:boolean,preview:HTMLCanvasElement,mode:M
   let result = idle()
   let last = -Infinity, frame = -1
   return {
-    read():Input {
+    read(inferenceHz:number = t.inferenceHz):Input {
       const now = performance.now()
-      if (video.readyState >= 2 && frame !== video.currentTime && now-last >= 1000/t.inferenceHz) {
+      if (video.readyState >= 2 && frame !== video.currentTime && now-last >= 1000/inferenceHz) {
         last = now
         frame = video.currentTime
         const joints = model.detectForVideo(video,now).landmarks[0] ?? []
