@@ -41,9 +41,27 @@ try {
     await page.click('#again')
     console.log('Local chapter discovered and played')
   }
+  const checkCanvas = async () => {
+    const colors = await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
+      const c=document.createElement('canvas')
+      const ctx=c.getContext('2d')
+      ctx.drawImage(document.querySelector('#road'),0,0,100,100)
+      resolve(new Set(new Uint32Array(ctx.getImageData(0,0,100,100).data.buffer)).size)
+    })))
+    console.log('Canvas colors',colors,await page.innerText('#stats'))
+    assert(colors>20)
+  }
+  const options = await page.locator('#theme option').evaluateAll(items=>items.map(item=>item.value))
+  for (const id of ['cyber-three-pigs','grimm-snow-white-montage']) assert.ok(options.includes(id),id)
+  phase = 'practice'
+  await page.selectOption('#theme','grimm-snow-white-montage')
+  await page.click('#practice')
+  await page.locator('#toast').filter({hasText:/^Huntsman's Deep Forest$/}).waitFor()
+  await checkCanvas()
+  await page.click('#stop')
+  await page.click('#again')
   await page.selectOption('#theme','cyber-three-pigs')
   await shot('home')
-  phase = 'practice'
   const wait = async expression => page.waitForFunction(expression,null,{timeout:15000})
   await page.click('#practice')
   await wait(()=>+document.querySelector('#road').dataset.distance>1)
@@ -59,14 +77,7 @@ try {
   console.log('Jump',await page.locator('#road').evaluate(c=>({...c.dataset})))
   await wait(()=>document.querySelector('#road').dataset.combo==='1')
   assert.match(await page.innerText('#stats'),/1 cleared · 1 combo/)
-  const colors = await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
-    const c=document.createElement('canvas')
-    const ctx=c.getContext('2d')
-    ctx.drawImage(document.querySelector('#road'),0,0,100,100)
-    resolve(new Set(new Uint32Array(ctx.getImageData(0,0,100,100).data.buffer)).size)
-  })))
-  console.log('Canvas colors',colors,await page.innerText('#stats'))
-  assert(colors>20)
+  await checkCanvas()
   await shot('game')
   await page.click('#stop')
   assert(await page.isVisible('dialog'))

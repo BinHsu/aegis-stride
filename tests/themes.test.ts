@@ -1,12 +1,39 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { parsePack, type ThemePack } from '../src/themes/schema.ts'
+import { Run } from '../src/engine/simulation'
+import { idle } from '../src/pose/processor'
+import { hazards, parsePack, type ThemePack } from '../src/themes/schema.ts'
 
 const raw = readFileSync('themes/public/cyber-three-pigs/pack.json','utf8')
 test('public showcase has three ordered chapters', () => {
   assert.deepEqual(parsePack(raw,'cyber-three-pigs').stages.map(s=>s.start), [0,.33,.66])
 })
+const grimm = readFileSync('themes/public/grimm-snow-white-montage/pack.json','utf8')
+test('Grimm montage has four distinct chapters at quarter intervals', () => {
+  const { stages } = parsePack(grimm,'grimm-snow-white-montage')
+  assert.deepEqual(stages.map(s=>s.start), [0,.25,.5,.75])
+  for (const field of ['title','sky','fog','track','accent','light'] as const) {
+    assert.equal(new Set(stages.map(stage=>stage[field])).size,4,field)
+  }
+})
+
+test('switching to Grimm preserves run state when hazard weights match', () => {
+  const city = parsePack(raw).stages[0]
+  const control = new Run(), switched = new Run()
+  const input = {...idle(),run:true,jump:true}
+  for (const stage of [city,...parsePack(grimm).stages]) {
+    for (const key of hazards) stage.obstacles[key].weight = city.obstacles[key].weight
+    const gate = control.gate
+    for (let frame=0;frame<600;frame++) {
+      control.tick(1/60,input,city)
+      switched.tick(1/60,input,stage)
+    }
+    assert.ok(control.gate>gate)
+    assert.deepEqual(switched,control)
+  }
+})
+
 test('invalid JSON cannot load',()=> assert.throws(()=>parsePack('{'), SyntaxError))
 test('id matches folder',()=> assert.throws(()=>parsePack(raw,'other'), /id/))
 

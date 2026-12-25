@@ -1,0 +1,758 @@
+{
+  "id": "grimm-snow-white-montage",
+  "title": "Grimm Snow White Montage",
+  "stages": [
+    {
+      "title": "Huntsman's Deep Forest",
+      "start": 0.0,
+      "sky": "#102f37",
+      "fog": "#5c9285",
+      "track": "#213737",
+      "accent": "#ffc96a",
+      "light": 1.1,
+      "props": {
+        "parts": [
+          {"shape":"cylinder","size":[0.65,3,0.65],"position":[0,1.5,0],"color":"#855335"},
+          {"shape":"cone","size":[3.8,4,3.8],"position":[0,3,0],"color":"#165346"},
+          {"shape":"cone","size":[3,4,3],"position":[0,5,0],"color":"#247768"},
+          {"shape":"cone","size":[2,4,2],"position":[0,7,0],"color":"#419080"}
+        ]
+      },
+      "obstacles": {
+        "jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[5.96,0.65,0.7],"position":[0,0.325,0],"color":"#855335"},
+              {"shape":"strip","size":[5.96,0.09,0.06],"position":[0,0.57,0.39],"color":"#ffc96a"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[-2,0.7,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[0,0.7,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[2,0.7,0],"color":"#165346"}
+            ]
+          },
+          "weight": 7,
+          "cue": 196
+        },
+        "big_jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[5.96,1.05,0.7],"position":[0,0.525,0],"color":"#855335"},
+              {"shape":"strip","size":[5.96,0.09,0.06],"position":[0,0.97,0.39],"color":"#ffc96a"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-2.5,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-2.0,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-1.5,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-1.0,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-0.5,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[0.0,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[0.5,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[1.0,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[1.5,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[2.0,1.2,0],"color":"#165346"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[2.5,1.2,0],"color":"#165346"}
+            ]
+          },
+          "weight": 6,
+          "cue": 263
+        },
+        "jet": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,0.06,5],"position":[0,0.03,0],"color":"#130f25"},
+              {"shape":"strip","size":[6,0.04,0.14],"position":[0,0.08,-2.4],"color":"#ffc96a"},
+              {"shape":"strip","size":[6,0.04,0.14],"position":[0,0.08,2.4],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,-2],"color":"#165346"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,-1],"color":"#165346"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,0],"color":"#165346"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,1],"color":"#165346"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,2],"color":"#165346"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,-2],"color":"#165346"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,-1],"color":"#165346"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,0],"color":"#165346"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,1],"color":"#165346"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,2],"color":"#165346"}
+            ]
+          },
+          "weight": 1,
+          "cue": 330
+        },
+        "duck": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,1.4,0],"color":"#165346"},
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,2.1,0],"color":"#165346"},
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,2.8,0],"color":"#165346"},
+              {"shape":"strip","size":[6,0.05,0.06],"position":[0,1.225,0.1],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[-2.7,2.05,0.08],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[-1.4,2.05,0.08],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[0,2.05,0.08],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[1.4,2.05,0.08],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[2.7,2.05,0.08],"color":"#ffc96a"}
+            ]
+          },
+          "weight": 2,
+          "cue": 397
+        },
+        "left": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.98,1.95,0.7],"position":[0,0.975,0],"color":"#855335"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.8,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.8,2.825,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.4,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.4,2.825,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0,2.825,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.4,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.4,2.825,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.8,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.8,2.825,0],"color":"#165346"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.42,0.38,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.19,0.56,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.04,0.74,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.27,0.92,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.5,1.1,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.27,1.28,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.04,1.46,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.19,1.64,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.42,1.82,0.41],"color":"#ffc96a"}
+            ]
+          },
+          "weight": 2,
+          "cue": 464
+        },
+        "right": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.98,1.95,0.7],"position":[0,0.975,0],"color":"#855335"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.8,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.8,2.825,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.4,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.4,2.825,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0,2.825,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.4,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.4,2.825,0],"color":"#165346"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.8,2.3,0],"color":"#165346"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.8,2.825,0],"color":"#165346"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.42,0.38,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.19,0.56,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.04,0.74,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.27,0.92,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.5,1.1,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.27,1.28,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.04,1.46,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.19,1.64,0.41],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.42,1.82,0.41],"color":"#ffc96a"}
+            ]
+          },
+          "weight": 2,
+          "cue": 531
+        },
+        "one_two": {
+          "recipe": {
+            "parts": [
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[-2.7,1.3,0],"color":"#855335"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[-2.86,1.6,0.3],"color":"#ffefbf"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[-2.54,1.6,0.3],"color":"#165346"},
+              {"shape":"cylinder","size":[0.1,0.3,0.1],"position":[-2.7,2.2,0.3],"color":"#213737"},
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[2.7,1.3,0],"color":"#855335"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[2.54,1.6,0.3],"color":"#ffefbf"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[2.86,1.6,0.3],"color":"#165346"},
+              {"shape":"cylinder","size":[0.1,0.3,0.1],"position":[2.7,2.2,0.3],"color":"#213737"},
+              {"shape":"strip","size":[6,0.2,0.4],"position":[0,2.7,0],"color":"#165346"}
+            ]
+          },
+          "weight": 1,
+          "cue": 598
+        },
+        "sprint": {
+          "recipe": {
+            "parts": [
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[-2.7,1.3,0],"color":"#855335"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,0.4,0],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,0.95,0],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,1.5,0],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,2.05,0],"color":"#ffc96a"},
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[2.7,1.3,0],"color":"#855335"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,0.4,0],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,0.95,0],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,1.5,0],"color":"#ffc96a"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,2.05,0],"color":"#ffc96a"},
+              {"shape":"strip","size":[6,0.2,0.4],"position":[0,2.7,0],"color":"#ffc96a"}
+            ]
+          },
+          "weight": 1,
+          "cue": 665
+        }
+      }
+    },
+    {
+      "title": "The Peddler's Stay-Lace",
+      "start": 0.25,
+      "sky": "#feb774",
+      "fog": "#d78b72",
+      "track": "#603744",
+      "accent": "#ffe7ac",
+      "light": 1.6,
+      "props": {
+        "parts": [
+          {"shape":"box","size":[3,2.5,3],"position":[0,1.25,0],"color":"#763722"},
+          {"shape":"cone","size":[4,2.5,4],"position":[0,3.75,0],"color":"#b92151"},
+          {"shape":"box","size":[0.5,2,0.5],"position":[0.8,4,-0.3],"color":"#603744"},
+          {"shape":"box","size":[0.9,1.9,0.1],"position":[0,0.95,1.55],"color":"#603744"},
+          {"shape":"strip","size":[0.6,0.8,0.05],"position":[-1,1.4,1.54],"color":"#ffe7ac"},
+          {"shape":"box","size":[0.08,0.8,0.05],"position":[-1,1.4,1.6],"color":"#603744"},
+          {"shape":"strip","size":[0.05,0.8,0.6],"position":[-1.54,1.4,-1],"color":"#ffe7ac"},
+          {"shape":"strip","size":[0.6,0.8,0.05],"position":[1,1.4,1.54],"color":"#ffe7ac"},
+          {"shape":"box","size":[0.08,0.8,0.05],"position":[1,1.4,1.6],"color":"#603744"},
+          {"shape":"strip","size":[0.05,0.8,0.6],"position":[-1.54,1.4,1],"color":"#ffe7ac"},
+          {"shape":"cone","size":[0.56,2,0.56],"position":[0.28,3.0,-1.5],"color":"#955063"},
+          {"shape":"cone","size":[0.56,3,0.56],"position":[0.52,3.5,-1.0],"color":"#955063"},
+          {"shape":"cone","size":[0.56,4,0.56],"position":[0.76,4.0,-0.5],"color":"#955063"},
+          {"shape":"cone","size":[0.56,2,0.56],"position":[1.0,3.0,0.0],"color":"#955063"},
+          {"shape":"cone","size":[0.56,3,0.56],"position":[1.24,3.5,0.5],"color":"#955063"},
+          {"shape":"cone","size":[0.56,4,0.56],"position":[1.48,4.0,1.0],"color":"#955063"},
+          {"shape":"cone","size":[0.56,2,0.56],"position":[1.72,3.0,1.5],"color":"#955063"}
+        ]
+      },
+      "obstacles": {
+        "jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[5.96,0.65,0.7],"position":[0,0.325,0],"color":"#763722"},
+              {"shape":"strip","size":[5.96,0.09,0.06],"position":[0,0.57,0.39],"color":"#ffe7ac"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[-2,0.7,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[0,0.7,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[2,0.7,0],"color":"#b92151"}
+            ]
+          },
+          "weight": 3,
+          "cue": 292
+        },
+        "big_jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[5.96,1.05,0.7],"position":[0,0.525,0],"color":"#763722"},
+              {"shape":"strip","size":[5.96,0.09,0.06],"position":[0,0.97,0.39],"color":"#ffe7ac"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-2.5,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-2.0,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-1.5,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-1.0,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-0.5,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[0.0,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[0.5,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[1.0,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[1.5,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[2.0,1.2,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[2.5,1.2,0],"color":"#b92151"}
+            ]
+          },
+          "weight": 2,
+          "cue": 359
+        },
+        "jet": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,0.06,5],"position":[0,0.03,0],"color":"#130f25"},
+              {"shape":"strip","size":[6,0.04,0.14],"position":[0,0.08,-2.4],"color":"#ffe7ac"},
+              {"shape":"strip","size":[6,0.04,0.14],"position":[0,0.08,2.4],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,-2],"color":"#b92151"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,-1],"color":"#b92151"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,0],"color":"#b92151"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,1],"color":"#b92151"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,2],"color":"#b92151"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,-2],"color":"#b92151"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,-1],"color":"#b92151"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,0],"color":"#b92151"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,1],"color":"#b92151"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,2],"color":"#b92151"}
+            ]
+          },
+          "weight": 7,
+          "cue": 426
+        },
+        "duck": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,1.4,0],"color":"#b92151"},
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,2.1,0],"color":"#b92151"},
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,2.8,0],"color":"#b92151"},
+              {"shape":"strip","size":[6,0.05,0.06],"position":[0,1.225,0.1],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[-2.7,2.05,0.08],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[-1.4,2.05,0.08],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[0,2.05,0.08],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[1.4,2.05,0.08],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[2.7,2.05,0.08],"color":"#ffe7ac"}
+            ]
+          },
+          "weight": 8,
+          "cue": 493
+        },
+        "left": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.98,1.95,0.7],"position":[0,0.975,0],"color":"#763722"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.8,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.8,2.825,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.4,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.4,2.825,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0,2.825,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.4,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.4,2.825,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.8,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.8,2.825,0],"color":"#b92151"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.42,0.38,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.19,0.56,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.04,0.74,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.27,0.92,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.5,1.1,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.27,1.28,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.04,1.46,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.19,1.64,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.42,1.82,0.41],"color":"#ffe7ac"}
+            ]
+          },
+          "weight": 2,
+          "cue": 560
+        },
+        "right": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.98,1.95,0.7],"position":[0,0.975,0],"color":"#763722"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.8,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.8,2.825,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.4,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.4,2.825,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0,2.825,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.4,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.4,2.825,0],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.8,2.3,0],"color":"#b92151"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.8,2.825,0],"color":"#b92151"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.42,0.38,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.19,0.56,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.04,0.74,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.27,0.92,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.5,1.1,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.27,1.28,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.04,1.46,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.19,1.64,0.41],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.42,1.82,0.41],"color":"#ffe7ac"}
+            ]
+          },
+          "weight": 2,
+          "cue": 627
+        },
+        "one_two": {
+          "recipe": {
+            "parts": [
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[-2.7,1.3,0],"color":"#763722"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[-2.86,1.6,0.3],"color":"#ffefbf"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[-2.54,1.6,0.3],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.1,0.3,0.1],"position":[-2.7,2.2,0.3],"color":"#603744"},
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[2.7,1.3,0],"color":"#763722"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[2.54,1.6,0.3],"color":"#ffefbf"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[2.86,1.6,0.3],"color":"#b92151"},
+              {"shape":"cylinder","size":[0.1,0.3,0.1],"position":[2.7,2.2,0.3],"color":"#603744"},
+              {"shape":"strip","size":[6,0.2,0.4],"position":[0,2.7,0],"color":"#b92151"}
+            ]
+          },
+          "weight": 2,
+          "cue": 694
+        },
+        "sprint": {
+          "recipe": {
+            "parts": [
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[-2.7,1.3,0],"color":"#763722"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,0.4,0],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,0.95,0],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,1.5,0],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,2.05,0],"color":"#ffe7ac"},
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[2.7,1.3,0],"color":"#763722"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,0.4,0],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,0.95,0],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,1.5,0],"color":"#ffe7ac"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,2.05,0],"color":"#ffe7ac"},
+              {"shape":"strip","size":[6,0.2,0.4],"position":[0,2.7,0],"color":"#ffe7ac"}
+            ]
+          },
+          "weight": 2,
+          "cue": 761
+        }
+      }
+    },
+    {
+      "title": "The Poisoned Comb",
+      "start": 0.5,
+      "sky": "#281740",
+      "fog": "#895299",
+      "track": "#352440",
+      "accent": "#76ffed",
+      "light": 0.9,
+      "props": {
+        "parts": [
+          {"shape":"cone","size":[3.8,6,3.8],"position":[0.1,3,0],"color":"#78296d"},
+          {"shape":"cone","size":[1.8,3,1.8],"position":[0.1,5,0],"color":"#e1a1fb"},
+          {"shape":"cone","size":[1.6,4,1.6],"position":[-1,2,1],"color":"#352440"},
+          {"shape":"cylinder","size":[0.16,5,0.16],"position":[-1,2.5,-1],"color":"#76ffed"}
+        ]
+      },
+      "obstacles": {
+        "jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[5.96,0.65,0.7],"position":[0,0.325,0],"color":"#78296d"},
+              {"shape":"strip","size":[5.96,0.09,0.06],"position":[0,0.57,0.39],"color":"#76ffed"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[-2,0.7,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[0,0.7,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[2,0.7,0],"color":"#e1a1fb"}
+            ]
+          },
+          "weight": 2,
+          "cue": 388
+        },
+        "big_jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[5.96,1.05,0.7],"position":[0,0.525,0],"color":"#78296d"},
+              {"shape":"strip","size":[5.96,0.09,0.06],"position":[0,0.97,0.39],"color":"#76ffed"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-2.5,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-2.0,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-1.5,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-1.0,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-0.5,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[0.0,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[0.5,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[1.0,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[1.5,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[2.0,1.2,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[2.5,1.2,0],"color":"#e1a1fb"}
+            ]
+          },
+          "weight": 2,
+          "cue": 455
+        },
+        "jet": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,0.06,5],"position":[0,0.03,0],"color":"#130f25"},
+              {"shape":"strip","size":[6,0.04,0.14],"position":[0,0.08,-2.4],"color":"#76ffed"},
+              {"shape":"strip","size":[6,0.04,0.14],"position":[0,0.08,2.4],"color":"#76ffed"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,-2],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,-1],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,0],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,1],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,2],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,-2],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,-1],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,0],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,1],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,2],"color":"#e1a1fb"}
+            ]
+          },
+          "weight": 2,
+          "cue": 522
+        },
+        "duck": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,1.4,0],"color":"#e1a1fb"},
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,2.1,0],"color":"#e1a1fb"},
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,2.8,0],"color":"#e1a1fb"},
+              {"shape":"strip","size":[6,0.05,0.06],"position":[0,1.225,0.1],"color":"#76ffed"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[-2.7,2.05,0.08],"color":"#76ffed"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[-1.4,2.05,0.08],"color":"#76ffed"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[0,2.05,0.08],"color":"#76ffed"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[1.4,2.05,0.08],"color":"#76ffed"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[2.7,2.05,0.08],"color":"#76ffed"}
+            ]
+          },
+          "weight": 2,
+          "cue": 589
+        },
+        "left": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.98,1.95,0.7],"position":[0,0.975,0],"color":"#78296d"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.8,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.8,2.825,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.4,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.4,2.825,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0,2.825,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.4,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.4,2.825,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.8,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.8,2.825,0],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.42,0.38,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.19,0.56,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.04,0.74,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.27,0.92,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.5,1.1,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.27,1.28,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.04,1.46,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.19,1.64,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.42,1.82,0.41],"color":"#76ffed"}
+            ]
+          },
+          "weight": 9,
+          "cue": 656
+        },
+        "right": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.98,1.95,0.7],"position":[0,0.975,0],"color":"#78296d"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.8,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.8,2.825,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.4,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.4,2.825,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0,2.825,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.4,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.4,2.825,0],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.8,2.3,0],"color":"#e1a1fb"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.8,2.825,0],"color":"#e1a1fb"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.42,0.38,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.19,0.56,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.04,0.74,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.27,0.92,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.5,1.1,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.27,1.28,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.04,1.46,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.19,1.64,0.41],"color":"#76ffed"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.42,1.82,0.41],"color":"#76ffed"}
+            ]
+          },
+          "weight": 9,
+          "cue": 723
+        },
+        "one_two": {
+          "recipe": {
+            "parts": [
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[-2.7,1.3,0],"color":"#78296d"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[-2.86,1.6,0.3],"color":"#ffefbf"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[-2.54,1.6,0.3],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.1,0.3,0.1],"position":[-2.7,2.2,0.3],"color":"#352440"},
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[2.7,1.3,0],"color":"#78296d"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[2.54,1.6,0.3],"color":"#ffefbf"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[2.86,1.6,0.3],"color":"#e1a1fb"},
+              {"shape":"cylinder","size":[0.1,0.3,0.1],"position":[2.7,2.2,0.3],"color":"#352440"},
+              {"shape":"strip","size":[6,0.2,0.4],"position":[0,2.7,0],"color":"#e1a1fb"}
+            ]
+          },
+          "weight": 3,
+          "cue": 790
+        },
+        "sprint": {
+          "recipe": {
+            "parts": [
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[-2.7,1.3,0],"color":"#78296d"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,0.4,0],"color":"#76ffed"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,0.95,0],"color":"#76ffed"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,1.5,0],"color":"#76ffed"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,2.05,0],"color":"#76ffed"},
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[2.7,1.3,0],"color":"#78296d"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,0.4,0],"color":"#76ffed"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,0.95,0],"color":"#76ffed"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,1.5,0],"color":"#76ffed"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,2.05,0],"color":"#76ffed"},
+              {"shape":"strip","size":[6,0.2,0.4],"position":[0,2.7,0],"color":"#76ffed"}
+            ]
+          },
+          "weight": 3,
+          "cue": 857
+        }
+      }
+    },
+    {
+      "title": "The Half-Red Apple Pass",
+      "start": 0.75,
+      "sky": "#9acafa",
+      "fog": "#d6f2ff",
+      "track": "#2d547b",
+      "accent": "#ffc049",
+      "light": 2,
+      "props": {
+        "parts": [
+          {"shape":"cone","size":[2,7,2],"position":[1,3.5,-1],"color":"#4087bb"},
+          {"shape":"cone","size":[1,4,1],"position":[-1.3,2,-1],"color":"#a9edff"},
+          {"shape":"box","size":[3.6,0.6,1.6],"position":[0,0.3,0.8],"color":"#2d547b"},
+          {"shape":"box","size":[3.4,0.15,1.5],"position":[0,1.8,0.8],"color":"#a9edff"},
+          {"shape":"strip","size":[3.5,0.07,1.55],"position":[0,0.65,0.8],"color":"#ffc049"},
+          {"shape":"box","size":[0.42,0.8,0.8],"position":[-0.21,1.1,0.8],"color":"#fff4ca"},
+          {"shape":"box","size":[0.42,0.8,0.8],"position":[0.21,1.1,0.8],"color":"#e62a45"},
+          {"shape":"strip","size":[0.12,1.2,0.12],"position":[-1.6,1.2,0.1],"color":"#edffff"},
+          {"shape":"strip","size":[0.12,1.2,0.12],"position":[-1.6,1.2,1.5],"color":"#edffff"},
+          {"shape":"strip","size":[0.12,1.2,0.12],"position":[1.6,1.2,0.1],"color":"#edffff"},
+          {"shape":"strip","size":[0.12,1.2,0.12],"position":[1.6,1.2,1.5],"color":"#edffff"}
+        ]
+      },
+      "obstacles": {
+        "jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[5.96,0.65,0.7],"position":[0,0.325,0],"color":"#a9edff"},
+              {"shape":"strip","size":[5.96,0.09,0.06],"position":[0,0.57,0.39],"color":"#ffc049"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[-2,0.7,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[0,0.7,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.24,0.1,0.24],"position":[2,0.7,0],"color":"#e62a45"}
+            ]
+          },
+          "weight": 2,
+          "cue": 484
+        },
+        "big_jump": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[5.96,1.05,0.7],"position":[0,0.525,0],"color":"#a9edff"},
+              {"shape":"strip","size":[5.96,0.09,0.06],"position":[0,0.97,0.39],"color":"#ffc049"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-2.5,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-2.0,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-1.5,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-1.0,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[-0.5,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[0.0,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[0.5,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[1.0,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[1.5,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[2.0,1.2,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.45,0.3,0.45],"position":[2.5,1.2,0],"color":"#e62a45"}
+            ]
+          },
+          "weight": 2,
+          "cue": 551
+        },
+        "jet": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,0.06,5],"position":[0,0.03,0],"color":"#130f25"},
+              {"shape":"strip","size":[6,0.04,0.14],"position":[0,0.08,-2.4],"color":"#ffc049"},
+              {"shape":"strip","size":[6,0.04,0.14],"position":[0,0.08,2.4],"color":"#ffc049"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,-2],"color":"#e62a45"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,-1],"color":"#e62a45"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,0],"color":"#e62a45"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,1],"color":"#e62a45"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[-2.8,0.08,2],"color":"#e62a45"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,-2],"color":"#e62a45"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,-1],"color":"#e62a45"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,0],"color":"#e62a45"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,1],"color":"#e62a45"},
+              {"shape":"strip","size":[0.3,0.04,0.4],"position":[2.8,0.08,2],"color":"#e62a45"}
+            ]
+          },
+          "weight": 3,
+          "cue": 618
+        },
+        "duck": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,1.4,0],"color":"#e62a45"},
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,2.1,0],"color":"#e62a45"},
+              {"shape":"box","size":[6,0.35,0.15],"position":[0,2.8,0],"color":"#e62a45"},
+              {"shape":"strip","size":[6,0.05,0.06],"position":[0,1.225,0.1],"color":"#ffc049"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[-2.7,2.05,0.08],"color":"#ffc049"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[-1.4,2.05,0.08],"color":"#ffc049"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[0,2.05,0.08],"color":"#ffc049"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[1.4,2.05,0.08],"color":"#ffc049"},
+              {"shape":"strip","size":[0.2,1.65,0.08],"position":[2.7,2.05,0.08],"color":"#ffc049"}
+            ]
+          },
+          "weight": 2,
+          "cue": 685
+        },
+        "left": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.98,1.95,0.7],"position":[0,0.975,0],"color":"#a9edff"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.8,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.8,2.825,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.4,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.4,2.825,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0,2.825,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.4,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.4,2.825,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.8,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.8,2.825,0],"color":"#e62a45"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.42,0.38,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.19,0.56,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.04,0.74,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.27,0.92,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.5,1.1,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.27,1.28,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.04,1.46,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.19,1.64,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.42,1.82,0.41],"color":"#ffc049"}
+            ]
+          },
+          "weight": 3,
+          "cue": 752
+        },
+        "right": {
+          "recipe": {
+            "parts": [
+              {"shape":"box","size":[1.98,1.95,0.7],"position":[0,0.975,0],"color":"#a9edff"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.8,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.8,2.825,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[-0.4,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[-0.4,2.825,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0,2.825,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.4,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.4,2.825,0],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.2,0.7,0.2],"position":[0.8,2.3,0],"color":"#e62a45"},
+              {"shape":"cone","size":[0.38,0.35,0.38],"position":[0.8,2.825,0],"color":"#e62a45"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.42,0.38,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.19,0.56,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.04,0.74,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.27,0.92,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.5,1.1,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.27,1.28,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[0.04,1.46,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.19,1.64,0.41],"color":"#ffc049"},
+              {"shape":"strip","size":[0.34,0.2,0.1],"position":[-0.42,1.82,0.41],"color":"#ffc049"}
+            ]
+          },
+          "weight": 3,
+          "cue": 819
+        },
+        "one_two": {
+          "recipe": {
+            "parts": [
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[-2.7,1.3,0],"color":"#a9edff"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[-2.86,1.6,0.3],"color":"#ffefbf"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[-2.54,1.6,0.3],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.1,0.3,0.1],"position":[-2.7,2.2,0.3],"color":"#2d547b"},
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[2.7,1.3,0],"color":"#a9edff"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[2.54,1.6,0.3],"color":"#ffefbf"},
+              {"shape":"box","size":[0.28,0.9,0.32],"position":[2.86,1.6,0.3],"color":"#e62a45"},
+              {"shape":"cylinder","size":[0.1,0.3,0.1],"position":[2.7,2.2,0.3],"color":"#2d547b"},
+              {"shape":"strip","size":[6,0.2,0.4],"position":[0,2.7,0],"color":"#e62a45"}
+            ]
+          },
+          "weight": 10,
+          "cue": 886
+        },
+        "sprint": {
+          "recipe": {
+            "parts": [
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[-2.7,1.3,0],"color":"#a9edff"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,0.4,0],"color":"#ffc049"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,0.95,0],"color":"#ffc049"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,1.5,0],"color":"#ffc049"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[-2.7,2.05,0],"color":"#ffc049"},
+              {"shape":"cylinder","size":[0.55,2.6,0.55],"position":[2.7,1.3,0],"color":"#a9edff"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,0.4,0],"color":"#ffc049"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,0.95,0],"color":"#ffc049"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,1.5,0],"color":"#ffc049"},
+              {"shape":"strip","size":[0.56,0.15,0.56],"position":[2.7,2.05,0],"color":"#ffc049"},
+              {"shape":"strip","size":[6,0.2,0.4],"position":[0,2.7,0],"color":"#ffc049"}
+            ]
+          },
+          "weight": 10,
+          "cue": 953
+        }
+      }
+    }
+  ]
+}
