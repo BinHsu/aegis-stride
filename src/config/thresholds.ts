@@ -3,6 +3,15 @@
 export const thresholds = {
   visibility: 0.45, // Ignore uncertain joints. Feet are never required.
   minScale: 0.035, // Reject tiny or side-on silhouettes (normalized frame units).
+  maxScale: 0.65, // Upper bound on shoulder width and standing torso height.
+  edgeMargin: 0.025, // Reserve space around required joints during calibration.
+  // Seated distances are fractions of calibrated shoulder width.
+  pumpLift: 0.22, // Alternating wrist height difference
+  shoulderDip: 0.25, // Drop shoulders to duck.
+  wristRaise: 0.2, // Both wrists above shoulders
+  quickRaise: 350, // Maximum time from shoulder level to jump
+  highReach: 0.6, // Overhead reach for a big jump
+  seatedSpan: 2, // Horizontal wrist separation for gliding
   calibration: 2000,
   drift: 0.13, // Restart calibration on a large hip displacement.
   frameGap: 400, // Stale observations cannot sustain gestures.
