@@ -83,3 +83,24 @@ test('local GLB renders packed triangle data and rejects external buffers', () =
   assert.equal(model(fixture('outside.bin'),stage.props,[[0,0,0]]),undefined)
   assert.equal(model('data:,bad',stage.props,[[0,0,0]]),undefined)
 })
+
+test('prompts start near each gate and stay latched through changes in pace',()=>{
+  for (const sprint of [false,true]) {
+    const run = new Run()
+    const input = {...jogging,sprint,jump:true}
+    for (let i=0;i<2;i++) {
+      const gate = run.gate
+      assert.equal(run.prompt,undefined)
+      for (let frame=0;frame<400 && !run.prompt;frame++) run.tick(1/60,input,stage)
+      const remaining = gate-run.distance
+      assert.ok(remaining>=10 && remaining<=14)
+      assert.ok(remaining/run.speed>=1.15 && remaining/run.speed<=1.5)
+      assert.equal(run.prompt,run.cue)
+      run.tick(.1,idle(),stage)
+      assert.equal(run.prompt,run.cue)
+      for (let frame=0;frame<200 && run.gate===gate;frame++) run.tick(1/60,input,stage)
+      assert.ok(run.gate>gate)
+      assert.equal(run.prompt,undefined)
+    }
+  }
+})

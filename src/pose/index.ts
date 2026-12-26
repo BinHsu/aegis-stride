@@ -8,6 +8,7 @@ function keyboard() {
   let jump = -Infinity, big = -Infinity, pair = -Infinity, tap = -Infinity
   let side = ''
   function down(e:KeyboardEvent) {
+    if (e.target instanceof HTMLInputElement && (e.code === 'Space' || e.code.startsWith('Arrow'))) return
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
     const now = performance.now()
     if (['Space','ArrowLeft','ArrowRight','ArrowDown'].includes(e.code)) e.preventDefault()

@@ -65,3 +65,16 @@ test('city fallback remains optional and unknown backdrops fail at the stage',()
   assert.throws(()=>parsePack(JSON.stringify(pack)),/stages\[0\]\.backdrop/)
   assert.ok(parsePack(grimm).stages.every(stage=>stage.backdrop === 'forest'))
 })
+
+test('existing packs need no music and each stage may override either default',()=>{
+  const pack = parsePack(raw)
+  assert.equal(pack.stages[0].music,undefined)
+  pack.stages[0].music = {bpm:108,scale:'minor'}
+  pack.stages[1].music = {scale:'major'}
+  pack.stages[2].music = {bpm:200}
+  assert.deepEqual(parsePack(JSON.stringify(pack)),pack)
+  for (const music of [null,[],{bpm:59},{bpm:201},{bpm:'120'},{scale:'other'},{url:'remote'}]) {
+    Object.assign(pack.stages[0],{music})
+    assert.throws(()=>parsePack(JSON.stringify(pack)),/stages\[0\].music/)
+  }
+})
