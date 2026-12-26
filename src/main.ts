@@ -78,6 +78,10 @@ async function start(practice:boolean) {
     'Run in place · High knees to sprint · Alternate quick steps for one-two · Arms up to glide'
   help.textContent = instructions
   el('cue').textContent = ''
+  const reward = el('reward')
+  const reduced = el<HTMLInputElement>('reduced').checked
+  reward.hidden = true
+  reward.classList.toggle('motion',!reduced)
   el('toast').hidden = true
   preview.hidden = el('recalibrate').hidden = practice
 
@@ -162,6 +166,7 @@ async function start(practice:boolean) {
       if (help.textContent !== guidance) help.textContent = guidance
       if (!practice && status !== 'Ready') {
         road.style.visibility = 'hidden'
+        reward.hidden = true
         audio.calibrate(status)
         el('cue').textContent = status
         el('stats').textContent = 'Calibration · timer paused'
@@ -169,7 +174,7 @@ async function start(practice:boolean) {
         road.style.visibility = 'visible'
         elapsed += Math.min(dt,.1)
         const state = world.update(dt,input,elapsed/duration)
-        audio.update(state.chapter,state.chapterIndex,state.cue,state.crossed,state.combo)
+        audio.update(state.chapter,state.chapterIndex,state.prompt,state.crossed,state.combo)
         inferenceHz = state.inferenceHz
         distance = state.distance
         if (stage !== state.stage) {
@@ -182,8 +187,11 @@ async function start(practice:boolean) {
         const time = Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0')
         el('stats').textContent = `${time} · ${Math.floor(distance)} m · ${state.cleared} cleared · ${state.combo} combo`
         summary = el('stats').textContent + ' · Best combo ' + state.bestCombo
-        el('cue').textContent = state.hit ? 'Stumble · Keep going!' : state.success ? 'Clear!' : !input.run ? 'Run to move' :
-          state.cue.replace('_',' ').toUpperCase()
+        if (state.crossed && state.success)
+          el('praise').textContent = state.combo % 5 ? 'CLEAR!' : 'COMBO ×' + state.combo
+        reward.hidden = !state.success
+        el('cue').textContent = state.hit ? 'Stumble · Keep going!' : !input.run ? 'Run to move' :
+          state.prompt?.replace('_',' ').toUpperCase() ?? ''
         Object.assign(road.dataset,{scale:state.scale,y:state.y,fov:state.fov,lane:input.lane,distance,combo:state.combo})
         if (!remaining) return finish(true)
       }
@@ -193,7 +201,7 @@ async function start(practice:boolean) {
   try {
     controller = await controls(practice,preview,mode)
     if (id !== session) return controller.stop()
-    world = new World(road,pack,el<HTMLInputElement>('reduced').checked)
+    world = new World(road,pack,reduced)
     last = performance.now()
     frame = requestAnimationFrame(tick)
   } catch(error) { fail(error) }

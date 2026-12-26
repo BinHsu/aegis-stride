@@ -56,13 +56,15 @@ test('local English voice cancels before each new gate, including repeated actio
   const {audio,events,voices} = setup()
   const cues = ['Jump','Big jump','Glide','Duck','Lean left','Lean right','One-two','Sprint','Sprint']
   for (const hazard of [...hazards,'sprint'] as const) {
-    audio.update(city[0],0,hazard,true,1)
+    audio.update(city[0],0,undefined,false,1)
+    audio.update(city[0],0,hazard,false,1)
     audio.update(city[0],0,hazard,false,1)
   }
   assert.deepEqual(events,cues.flatMap(word=>['cancel',word+' 1.2 0.5 true']))
   voices.pop()
   events.length = 0
-  audio.update(city[0],0,'jet',true,2)
+  audio.update(city[0],0,undefined,false,2)
+  audio.update(city[0],0,'jet',false,2)
   assert.deepEqual(events,[])
   audio.finish(false)
 })
@@ -76,8 +78,8 @@ test('master, mute and channel controls gate active and upcoming sounds independ
   audio.configure({...settings,music:false})
   assert.ok(notes.every(n=>n.stopped))
   notes.length = 0
-  audio.update(city[0],0,'duck',true,1)
-  assert.deepEqual(notes.map(n=>n.hz),[city[0].obstacles.duck.cue,660,880])
+  audio.update(city[0],0,'duck',false,1)
+  assert.deepEqual(notes.map(n=>n.hz),[city[0].obstacles.duck.cue])
   assert.equal(events.at(-1),'Duck 1.2 0.5 true')
   for (const change of [{muted:true},{volume:0}]) {
     audio.configure({...settings,...change})
@@ -111,7 +113,7 @@ test('countdown ticks once per second, milestones and stumbles are distinct',()=
   for (const combo of [5,10,15,0]) {
     notes.length = 0
     audio.update(city[0],0,'left',true,combo)
-    assert.deepEqual(notes.slice(1).map(n=>n.hz),combo ? [523,659,784,1047,1319] : [155,95])
+    assert.deepEqual(notes.map(n=>n.hz),combo ? [523,659,784,1047,1319] : [155,95])
   }
   audio.finish(false)
 })
@@ -150,4 +152,20 @@ test('blocked audio and missing speech leave play usable',()=>{
   audio.update(city[0],0,'duck',true,0)
   audio.pause(true)
   audio.finish(true)
+})
+
+test('a clear cuts off lingering speech and plays only the reward until the next prompt',()=>{
+  const {audio,events,notes} = setup()
+  audio.configure({...settings,music:false})
+  audio.update(city[0],0,undefined,false,0)
+  assert.equal(notes.length+events.length,0)
+  audio.update(city[0],0,'jump',false,0)
+  notes.length = events.length = 0
+  audio.update(city[0],0,undefined,true,1)
+  audio.update(city[0],0,undefined,false,1)
+  assert.deepEqual(events,['cancel'])
+  assert.deepEqual(notes.map(n=>n.hz),[880,1320,1760])
+  audio.update(city[0],0,'jump',false,1)
+  assert.equal(events.at(-1),'Jump 1.2 0.5 true')
+  audio.finish(false)
 })

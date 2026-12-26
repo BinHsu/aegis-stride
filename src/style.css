@@ -52,3 +52,22 @@ nav{z-index:1}
 #sound label:first-child,#volume{display:block;width:100%}
 #volume{margin:.6rem 0 0}
 @media(max-width:450px){nav{padding:.5rem}nav button,#sound summary{padding:.45rem .28rem}}
+
+#reward{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#praise{position:absolute;left:50%;top:40%;translate:-50% -50%;white-space:nowrap;
+  padding:.12em .45em;color:#101023;background:var(--lime);border-radius:.2em;border:.055em solid white;
+  font:italic 1000 clamp(2rem,9vw,5rem)/1 Arial,sans-serif;letter-spacing:-.05em;box-shadow:0 .09em #101023}
+#reward.motion{animation:rim .55s ease-out}
+.motion #praise{animation:pop .8s ease-out both}
+#reward.motion::before,#reward.motion::after{content:"";position:absolute;left:50%;top:40%;
+  width:.65rem;height:.65rem;border-radius:50%;color:var(--cyan);
+  box-shadow:-9em -3em,9em 3em,0 -5em,0 5em,-10em 1em,10em -1em;animation:sparks .6s ease-out both}
+#reward.motion::after{color:var(--lime);rotate:24deg;animation-delay:.06s}
+@keyframes rim{from{box-shadow:inset 0 0 8vmin 2vmin var(--cyan)}}
+@keyframes pop{
+  0%{scale:.65;opacity:0}
+  20%{scale:1.12;opacity:1}
+  40%,75%{scale:1;opacity:1}
+  100%{opacity:0}
+}
+@keyframes sparks{from{scale:.5}to{scale:1.8;opacity:0}}

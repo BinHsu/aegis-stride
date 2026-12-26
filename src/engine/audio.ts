@@ -19,6 +19,7 @@ export class RunAudio {
   private active = new Map<OscillatorNode,Channel>()
   private settings:Settings = { muted:false, volume:.75, music:true, voice:true, sfx:true }
   private chapter?: Stage
+  private prompting = false
   private beat = 0
   private next = 0
   private countdown = ''
@@ -98,9 +99,9 @@ export class RunAudio {
     })
   }
 
-  private chime(notes:number[], gap=.08, length=.3) {
+  private chime(notes:number[], gap=.08, length=.3, level=.23) {
     const now = this.ctx?.currentTime ?? 0
-    notes.forEach((hz,i)=>this.note('sfx',hz,now+i*gap,length,.23,'sine'))
+    notes.forEach((hz,i)=>this.note('sfx',hz,now+i*gap,length,level,'sine'))
   }
 
   calibrate(status:string) {
@@ -131,9 +132,8 @@ export class RunAudio {
     })
   }
 
-  update(stage:Stage, index:number, hazard:Hazard, crossed:boolean, combo:number) {
+  update(stage:Stage, index:number, prompt:Hazard|undefined, crossed:boolean, combo:number) {
     if (this.finished || this.paused) return
-    const first = !this.chapter
     if (stage !== this.chapter) {
       this.stop('music')
       this.chapter = stage
@@ -141,11 +141,13 @@ export class RunAudio {
       this.beat = 0
     }
     this.groove(stage,index)
-    if (first || crossed) this.cue(stage,hazard)
+    if (!crossed && prompt && !this.prompting) this.cue(stage,prompt)
+    this.prompting = !!prompt && !crossed
     if (crossed) {
+      if (this.enabled('voice')) this.cancel()
       if (!combo) this.chime([155,95],.055,.26)
-      else if (combo % 5 === 0) this.chime([523,659,784,1047,1319])
-      else this.chime([660,880])
+      else if (combo % 5 === 0) this.chime([523,659,784,1047,1319],.08,.35,.4)
+      else this.chime([880,1320,1760],.065,.32,.44)
     }
   }
 

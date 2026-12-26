@@ -79,7 +79,7 @@ export class World {
     const gate = run.gate
     run.tick(dt, input, stage)
     this.success = Math.max(0, this.success - dt)
-    if (gate !== run.gate && !run.stumble) this.success = .55
+    if (gate !== run.gate && !run.stumble) this.success = .8
     if (changed || gate !== run.gate) {
       release(this.barrier)
       this.barrier = obstacle(stage, run.cue, asset(stage.obstacles[run.cue].recipe.glb))
@@ -111,7 +111,7 @@ export class World {
     return {
       chapter: stage, chapterIndex: this.pack.stages.indexOf(stage), crossed: gate !== run.gate, scale, inferenceHz, bestCombo: run.bestCombo,
       distance: run.distance, cleared: run.cleared, combo: run.combo, y: camera.position.y,
-      fov: camera.fov, stage: stage.title, cue: run.cue, hit: run.stumble > 0, success: this.success > 0,
+      fov: camera.fov, stage: stage.title, prompt: run.prompt, hit: run.stumble > 0, success: this.success > 0,
     }
   }
 
