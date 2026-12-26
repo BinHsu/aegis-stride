@@ -119,7 +119,7 @@ try {
   await wait(()=>+document.querySelector('#road').dataset.distance>54)
   assert.equal(await page.evaluate(()=>window.tones.length),toneCount)
   await page.click('#mute')
-  await wait(()=>window.tones.at(-1).frequency===95)
+  await page.waitForFunction(n=>window.tones.slice(n).some(t=>t.frequency===95),toneCount)
   await page.waitForFunction(n=>window.tones.length>=n+2,toneCount)
   await page.evaluate(()=>{
     Object.defineProperty(document,'hidden',{configurable:true,value:true})

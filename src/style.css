@@ -44,3 +44,11 @@ section>div{min-width:0;overflow-wrap:anywhere}
 #toast{max-width:54%;overflow-wrap:anywhere}
 #cue:empty{display:none}
 @media(max-height:800px){section{padding:.6rem 0}header,footer{padding:.8rem 0}}
+
+nav{z-index:1}
+#sound summary{cursor:pointer;padding:.5rem;font-weight:750;color:var(--cyan)}
+#sound>div{position:absolute;top:100%;right:0;display:flex;gap:.75rem;flex-wrap:wrap;
+  width:min(100%,19rem);padding:1rem;background:#191930;border:1px solid #535073;border-radius:.65rem}
+#sound label:first-child,#volume{display:block;width:100%}
+#volume{margin:.6rem 0 0}
+@media(max-width:450px){nav{padding:.5rem}nav button,#sound summary{padding:.45rem .28rem}}

@@ -8,6 +8,7 @@ export type Part = {
 }
 export type Recipe = { glb?: string; parts: Part[] }
 export type Stage = {
+  music?: { bpm?: number; scale?: 'major' | 'minor' }
   backdrop?: 'city' | 'forest'
   title: string
   start: number
@@ -75,7 +76,13 @@ export function parsePack(raw: string, folder?: string): ThemePack {
   let previous = -1
   for (const [index, stage] of pack.stages.entries()) {
     const key = `stages[${index}]`
-    fields(stage, ['backdrop','title','start','sky','fog','track','accent','light','props','obstacles'], key)
+    fields(stage, ['music','backdrop','title','start','sky','fog','track','accent','light','props','obstacles'], key)
+    if ('music' in stage) {
+      const music = stage.music
+      fields(music, ['bpm','scale'], key + '.music')
+      if ('bpm' in music) range(music.bpm, 60, 200, key + '.music.bpm')
+      if ('scale' in music) requireField(music.scale === 'major' || music.scale === 'minor', key + '.music.scale')
+    }
     if ('backdrop' in stage) requireField(stage.backdrop === 'city' || stage.backdrop === 'forest',
       key + '.backdrop (expected city or forest)')
     title(stage.title, key + '.title')

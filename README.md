@@ -9,23 +9,56 @@ with you. Miss a cue and you stumble briefly. Your session keeps going.
 backend, telemetry or upload. Setup downloads dependencies and pose assets.
 The browser runs MediaPipe locally. Practice works without a camera.
 
-## Start a run
+## First-time setup
 
 Use Node.js 24 or 26, npm and a desktop browser with WebGL2.
 
 ```sh
+git clone https://github.com/BinHsu/aegis-stride.git
+cd aegis-stride
 npm install
-npm run validate:themes
-npm test
-npm run build
-npm run dev
 ```
 
-Open the printed localhost address. Choose a theme and duration. For webcam
-play, clear room to move, frame your shoulders, hips and knees, allow video
-and stand still for two seconds. Run in place to advance. Recalibrate after
-moving the camera. If the camera crops your knees, alternate arm pumps with
-both wrists visible. Choose Seated mode if your hips are also out of frame. In Practice, auto-run starts enabled.
+## Quick start
+
+Run `npm run dev` from the project folder and open [http://localhost:5173/](http://localhost:5173/)
+in Chrome. Use the printed port if 5173 is busy. Camera access requires a
+secure context. Chrome trusts HTTP on localhost for development, but a
+plain HTTP address on the local network can block the camera prompt.
+Press **Ctrl+C** in the terminal to stop the server.
+
+Choose a world and duration. **Practice** starts with auto-run on and
+needs no camera. For standing play, choose **Start camera run**, allow
+video, frame your shoulders, hips and knees and stand still for two
+seconds. Run in place to advance. If the camera crops your knees,
+alternate arm pumps with both wrists visible.
+
+During a run, open **Sound** to adjust master volume or switch Music,
+Voice and SFX independently. **Mute** silences all three. Music and effects
+are synthesized in the browser. Spoken cues require a local English voice.
+If one is unavailable, follow the on-screen cues.
+
+### Seated mode
+
+1. Check **Seated mode** before selecting **Start camera run**.
+2. Allow camera access. Face the camera and frame both shoulders and both
+   wrists. Leave room to reach overhead and out to both sides.
+3. Wait through the two-second **Sit still** countdown. Start pumping your
+   arms to move. Choose **Recalibrate** if you move the camera or chair.
+
+### Seated gestures
+
+| Action | Gesture |
+|---|---|
+| Run | Alternate arm pumps, raising one wrist as the other drops. |
+| Sprint | Speed up for at least four alternating pumps. |
+| Lean left or right | Shift both shoulders sideways, then return to center. |
+| Jump / big jump | Quickly lift both wrists above your shoulders. Reach high overhead for a big jump. |
+| Duck | Dip both shoulders below their starting height. |
+| One-two | Make two quick alternating pumps. |
+| Glide | Spread your arms wide at shoulder height and hold through the strip. |
+
+### Practice keys
 
 | Action | Practice keys |
 |---|---|

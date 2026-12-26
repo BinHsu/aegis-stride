@@ -25,7 +25,7 @@ run `APP_BASE=/aegis-stride/ npm run build` and preview with the same base.
 
 ## Contract
 
-All objects are closed. All fields are required except `glb` and stage `backdrop` (either `city`, the default, or `forest`). Colors are
+All objects are closed. All fields are required except `glb`, stage `music` (including its fields) and stage `backdrop` (either `city`, the default, or `forest`). Colors are
 six-digit hexadecimal strings with a leading #. Titles are 1–80 UTF-16
 units with visible content, no angle brackets or ASCII controls.
 
@@ -37,6 +37,14 @@ units with visible content, no angle brackets or ASCII controls.
   `light` intensity 0.2–3, `props` (one repeated Recipe), and `obstacles`
   with all eight keys below. The shipped M3 `grimm-snow-white-montage`
   uses forest backdrops. Each antagonist from the 1812 tale gets a new stage and hazard mix.
+- **Music** is an optional stage object. For example, add
+  `"music": {"bpm": 108, "scale": "minor"}` alongside `start`.
+  Set `bpm` to a number from 60 to 200 and `scale` to `"major"` or
+  `"minor"` for the corresponding pentatonic scale. Omit either field
+  to use its default. City starts at 120 BPM in major with a syncopated
+  bass, forest at 92 BPM in minor with longer ringing notes. The default
+  tempo rises by 4 BPM per chapter. Chapter order also changes pitch and
+  phrasing. The browser synthesizes all notes locally.
 - **Obstacle** has `recipe`, `weight` (relative preference 1–10) and
   `cue` (synthesized oscillator frequency 80–1600 Hz). Increase weights
   for demanding actions over successive chapters to shape difficulty.

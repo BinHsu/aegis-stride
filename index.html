@@ -63,6 +63,13 @@
 <canvas id="road"></canvas>
 <nav><strong id="stats"></strong>
 <button id="pause" aria-keyshortcuts="P Escape">Pause</button>
+<details id="sound"><summary>Sound</summary>
+<div>
+<label>Master volume<input type="range" id="volume" min="0" max="100" value="75"></label>
+<label><input type="checkbox" id="music" checked> Music</label>
+<label><input type="checkbox" id="voice" checked> Voice</label>
+<label><input type="checkbox" id="sfx" checked> SFX</label>
+</div></details>
 <button id="mute" aria-pressed="false">Mute</button>
 <button id="recalibrate">Recalibrate</button><button id="stop">Stop</button></nav>
 <div id="paused" hidden>Paused</div><div id="toast"></div><div id="cue"></div>

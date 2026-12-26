@@ -1,5 +1,6 @@
 import './style.css'
 import { controls } from './pose'
+import { RunAudio } from './engine/audio'
 import { World } from './engine'
 import { parsePack, type ThemePack } from './themes/schema'
 
@@ -61,7 +62,7 @@ async function start(practice:boolean) {
   const id = ++session
   const duration = parseInt(el<HTMLSelectElement>('minutes').value) * 60
   let controller:Awaited<ReturnType<typeof controls>> | undefined
-  let audio:AudioContext | undefined
+  const audio = new RunAudio()
   let world:World | undefined
   let summary = ""
   let frame = 0, elapsed = 0, last = 0, distance = 0, stage = '', hideAt = 0
@@ -84,6 +85,7 @@ async function start(practice:boolean) {
   const pause = el('pause'), mute = el('mute')
   function setPaused(value:boolean) {
     paused = value || document.hidden
+    audio.pause(paused)
     el('paused').hidden = !paused
     pause.textContent = paused ? 'Resume' : 'Pause'
     last = performance.now()
@@ -97,13 +99,22 @@ async function start(practice:boolean) {
   }
   setPaused(paused)
   pause.onclick = () => setPaused(!paused)
+  const setting = (id:string) => el<HTMLInputElement>(id)
+  function mix() {
+    audio.configure({ muted, volume:setting('volume').valueAsNumber / 100,
+      music:setting('music').checked, voice:setting('voice').checked, sfx:setting('sfx').checked })
+  }
+  const sound = el<HTMLDetailsElement>('sound')
+  sound.open = false
+  sound.oninput = mix
+  mix()
   mute.textContent = 'Mute'
   mute.setAttribute('aria-pressed','false')
   mute.onclick = () => {
     muted = !muted
     mute.setAttribute('aria-pressed',String(muted))
     mute.textContent = muted ? 'Unmute' : 'Mute'
-    world?.setMuted(muted)
+    mix()
   }
   window.addEventListener('keydown',shortcut)
   document.addEventListener('visibilitychange',visibility)
@@ -116,7 +127,8 @@ async function start(practice:boolean) {
     cancelAnimationFrame(frame)
     controller?.stop()
     world?.dispose()
-    void audio?.close()
+    audio.finish(results && !!stage)
+    dialog.onclose = audio.dispose
     el('play').hidden = true
     el('home').hidden = false
     if (results && stage) {
@@ -150,12 +162,14 @@ async function start(practice:boolean) {
       if (help.textContent !== guidance) help.textContent = guidance
       if (!practice && status !== 'Ready') {
         road.style.visibility = 'hidden'
+        audio.calibrate(status)
         el('cue').textContent = status
         el('stats').textContent = 'Calibration · timer paused'
       } else {
         road.style.visibility = 'visible'
         elapsed += Math.min(dt,.1)
         const state = world.update(dt,input,elapsed/duration)
+        audio.update(state.chapter,state.chapterIndex,state.cue,state.crossed,state.combo)
         inferenceHz = state.inferenceHz
         distance = state.distance
         if (stage !== state.stage) {
@@ -177,14 +191,9 @@ async function start(practice:boolean) {
     } catch(error) { fail(error) }
   }
   try {
-    if (typeof AudioContext !== 'undefined') {
-      audio = new AudioContext()
-      void audio.resume().catch(() => { /* Audio may be disabled by browser policy. */ })
-    }
     controller = await controls(practice,preview,mode)
     if (id !== session) return controller.stop()
-    world = new World(road,pack,el<HTMLInputElement>('reduced').checked,audio)
-    world.setMuted(muted)
+    world = new World(road,pack,el<HTMLInputElement>('reduced').checked)
     last = performance.now()
     frame = requestAnimationFrame(tick)
   } catch(error) { fail(error) }
