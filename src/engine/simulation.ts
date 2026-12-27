@@ -28,6 +28,7 @@ export class Run {
   stumble = 0
   gate = 18
   cue: Hazard = 'jump'
+  prompt?: Hazard
   private grace = 0
   private credit = new Map<Hazard, number>()
 
@@ -46,6 +47,7 @@ export class Run {
     }
     this.credit.set(this.cue, best - total)
     this.gate += spacing(this.speed)
+    this.prompt = undefined
     this.grace = 0
   }
 
@@ -55,6 +57,9 @@ export class Run {
     this.speed += Math.sign(target - this.speed) * Math.min(18 * dt, Math.abs(target - this.speed))
     this.distance += this.speed * dt
     const offset = this.distance - this.gate
+    // Latch through speed changes until resolution, including the full glide strip.
+    const lead = Math.max(11, Math.min(14, this.speed * 1.4))
+    if (-offset <= lead) this.prompt = this.cue
     // A recent attempt counts, including a short recovery after crossing.
     // Sample throughout the long floor strip so a single jump cannot clear it.
     if (clears(this.cue, input)) this.grace = .42

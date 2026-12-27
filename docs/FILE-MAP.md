@@ -153,7 +153,8 @@ member, and add its rows here in the same change.
 | `src/pose/index.ts` | Camera and keyboard adapters, preview and teardown. | Input developers |
 | `src/pose/processor.ts` | Landmark calibration and action classification. | Input developers |
 | `src/engine/framePacer.ts` | Render scale and pose inference pacing. | Engine developers |
-| `src/engine/index.ts` | Three.js renderer, camera damping, audio and chapter changes. | Engine developers |
+| `src/engine/audio.ts` | Per-run music, local voice cues, effects and audio cleanup. | Engine developers |
+| `src/engine/index.ts` | Three.js renderer, camera damping and chapter changes. | Engine developers |
 | `src/engine/simulation.ts` | Movement, hazard selection, collisions and scoring. | Engine developers |
 | `src/engine/meshBuilder.ts` | Instanced track sections and obstacle meshes. | Engine developers |
 | `src/engine/model.ts` | Embedded GLB triangle reader and recipe fitting. | Engine developers |
@@ -165,6 +166,7 @@ member, and add its rows here in the same change.
 | `scripts/visual.mjs` | Local dev visual matrix for both public packs using simulated seated input. | Testers |
 | `scripts/smoke.mjs` | Browser gameplay and network checks. | Testers |
 | `tests/framePacer.test.ts` | Frame pacing and spike recovery tests. | Testers |
+| `tests/audio.test.ts` | Audio scheduling, controls, voice selection and teardown checks. | Testers |
 | `tests/engine.test.ts` | Motion, collisions, pacing, theme isolation and model tests. | Testers |
 | `tests/pose.test.ts` | Synthetic landmark action and calibration checks. | Testers |
 | `tests/themes.test.ts` | Valid pack and invalid mutation checks. | Testers |
