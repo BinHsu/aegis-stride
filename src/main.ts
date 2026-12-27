@@ -1,3 +1,4 @@
+import { drawVictory } from './themes/victory'
 import './style.css'
 import { controls } from './pose'
 import { RunAudio } from './engine/audio'
@@ -74,8 +75,8 @@ async function start(practice:boolean) {
   const mode = el<HTMLInputElement>('seated').checked ? 'seated' : 'standing'
   const help = el('help')
   const instructions = practice ? el('keys').textContent : mode === 'seated' ?
-    'Pump arms to run · Lean to steer · Dip to duck · Raise both hands to jump · Spread arms to glide' :
-    'Run in place · High knees to sprint · Alternate quick steps for one-two · Arms up to glide'
+    'Pump arms to run · Lean to steer · Dip to duck · Raise both hands to jump · Spread arms for jet' :
+    'Run in place · High knees to sprint · Alternate quick steps for one-two · Arms up for jet'
   help.textContent = instructions
   el('cue').textContent = ''
   const reward = el('reward')
@@ -136,6 +137,7 @@ async function start(practice:boolean) {
     el('play').hidden = true
     el('home').hidden = false
     if (results && stage) {
+      drawVictory(document.querySelector<SVGSVGElement>('#victory')!, pack?.victory)
       el('summary').textContent = summary
       dialog.showModal()
     }
@@ -190,7 +192,9 @@ async function start(practice:boolean) {
         if (state.crossed && state.success)
           el('praise').textContent = state.combo % 5 ? 'CLEAR!' : 'COMBO ×' + state.combo
         reward.hidden = !state.success
-        el('cue').textContent = state.hit ? 'Stumble · Keep going!' : !input.run ? 'Run to move' :
+        el('cue').textContent = state.hit ? 'Stumble · Keep going!' :
+          state.wallHP !== undefined ? 'ONE TWO · HP ' + state.wallHP + '%' :
+          !input.run ? 'Run to move' :
           state.prompt?.replace('_',' ').toUpperCase() ?? ''
         Object.assign(road.dataset,{scale:state.scale,y:state.y,fov:state.fov,lane:input.lane,distance,combo:state.combo})
         if (!remaining) return finish(true)

@@ -19,13 +19,17 @@ run `APP_BASE=/aegis-stride/ npm run build` and preview with the same base.
 > distinct chapters at 0, 0.33 and 0.66. Vary palette, prop silhouettes,
 > obstacle materials, cue pitches and weights. Make jump heights readable,
 > keep the duck opening clear, show directional arrows on blockers and
-> leave the path through rhythm and sprint gates open. Use original shapes
+> leave the sprint gate open. Include chapter music and a story object in
+> every stage. Make the story figures visible along the route. Give jet a
+> single villain and one_two a destructible villain wall or pack. Include
+> a victory scene for the whole pack. Follow all size budgets below.
+> Use original shapes
 > and no brands or protected characters. Run npm run validate:themes,
 > correct your pack until it passes, then report its path and picker title.
 
 ## Contract
 
-All objects are closed. All fields are required except `glb`, stage `music` (including its fields) and stage `backdrop` (either `city`, the default, or `forest`). Colors are
+All objects are closed. All fields are required except pack `victory`, stage `story`, `glb`, stage `music` (including its fields) and stage `backdrop` (either `city`, the default, or `forest`). Colors are
 six-digit hexadecimal strings with a leading #. Titles are 1–80 UTF-16
 units with visible content, no angle brackets or ASCII controls.
 
@@ -73,6 +77,58 @@ units with visible content, no angle brackets or ASCII controls.
 | jet | 6 | 0–0.1 | 5 |
 | left, right | 2 | 0–3 | 2 |
 | one_two, sprint | 6 | 0–3 | 1 |
+
+## Story and results
+
+Include both fields in new public and private packs. The validator warns
+when a legacy pack uses defaults. The original eight obstacles retain their
+recipes, weights and cue fields for compatibility. The runner uses story
+geometry for jet and one_two in place of those two recipes. Without story
+data, the old roadside props remain and a soldier and shield wall appear.
+
+Example stage field
+
+```json
+"story": {"figures":["rose","mint","sun"], "jet":"wolf", "one_two":"wolves"}
+```
+
+Use 1–3 roadside figures. They alternate on the shoulders of the track.
+Choose any of the original CC0 presets `rose`, `mint`, `sun` (pigs), `wolf`,
+`apple`, `hunter`, `soldier` or `scout` for a figure or solo target. Wall presets
+are `wolves` and `shields`. Each preset can be replaced with a custom
+`{"parts":[…]}` using the same Part format, without a GLB. Face +Z.
+All parts must fit the following world-unit bounds. The lowest face of
+the entire figure, target or wall must sit at Y = 0. The minimum spans
+apply to the complete model across X, Y and Z.
+
+| Slot | X | Y | Z | Minimum spans | Part cap |
+|---|---|---|---|---|---:|
+| figures (each), jet | −1.2…1.2 | 0…3 | −1.1…1.1 | 0.75 × 1.2 × 0.4 | 32 |
+| one_two | −3…3 | 0…3 | −1.1…1.1 | 4 × 1.2 × 0.4 | 72 |
+
+A jet action defeats the visible target in one shot. Two alternating
+strikes during the one_two prompt remove 50 HP each. Try F, then Q and E
+at the corresponding Practice prompts. Verify that the villain is readable
+before the cue, the damaged wall tilts and the final strike breaks it apart.
+
+Example top-level field
+
+```json
+"victory": {
+  "viewBox": [0,0,640,320],
+  "paths": [{"fill":"#ffcf44","d":"M320 28L449 122L400 271L240 271L191 122Z"}]
+}
+```
+
+Compose a local illustration from 1–128 filled SVG paths in paint order.
+The serialized victory object can use at most 32,768 UTF-8 bytes after
+JSON compaction. Use a zero origin, width 320–1600, height 160–900 and
+width/height between 1.5 and 2.25 inclusive. Each path starts with M,
+uses absolute L, Q or C commands and ends with Z. Put unsigned integer
+coordinates inside the viewBox, separated by single spaces within each
+command. Use six-digit hex fills. Raw markup and external references are
+invalid. Omit victory for the default star celebration. Check the complete
+scene with Stop in Practice.
 
 Never commit private packs. Local JSON can enter the browser bundle, so
 keep builds private too. Use data only. Never include scripts, remote URLs,

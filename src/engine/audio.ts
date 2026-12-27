@@ -2,7 +2,7 @@ import type { Hazard, Stage } from '../themes/schema'
 
 const words: Record<Hazard,string> = {
   jump:'Jump', big_jump:'Big jump', duck:'Duck', left:'Lean left', right:'Lean right',
-  sprint:'Sprint', one_two:'One-two', jet:'Glide',
+  sprint:'Sprint', one_two:'One-two', jet:'Jet',
 }
 const scales = { major:[0,2,4,7,9], minor:[0,3,5,7,10] }
 type Channel = 'music' | 'sfx'

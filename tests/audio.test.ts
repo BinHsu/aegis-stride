@@ -54,7 +54,7 @@ function setup() {
 
 test('local English voice cancels before each new gate, including repeated actions',()=>{
   const {audio,events,voices} = setup()
-  const cues = ['Jump','Big jump','Glide','Duck','Lean left','Lean right','One-two','Sprint','Sprint']
+  const cues = ['Jump','Big jump','Jet','Duck','Lean left','Lean right','One-two','Sprint','Sprint']
   for (const hazard of [...hazards,'sprint'] as const) {
     audio.update(city[0],0,undefined,false,1)
     audio.update(city[0],0,hazard,false,1)

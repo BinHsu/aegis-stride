@@ -158,6 +158,8 @@ member, and add its rows here in the same change.
 | `src/engine/simulation.ts` | Movement, hazard selection, collisions and scoring. | Engine developers |
 | `src/engine/meshBuilder.ts` | Instanced track sections and obstacle meshes. | Engine developers |
 | `src/engine/model.ts` | Embedded GLB triangle reader and recipe fitting. | Engine developers |
+| `src/themes/figures.ts` | Original instanced story miniatures and formations. | Theme authors |
+| `src/themes/victory.ts` | Local vector victory scene renderer and legacy fallback. | UI developers |
 | `src/themes/schema.ts` | Pack types and validation rules. | Theme authors |
 | `themes/public/cyber-three-pigs/pack.json` | Three-stage public showcase data. | Theme authors |
 | `themes/public/grimm-snow-white-montage/pack.json` | Four-stage Grimm montage with procedural scenery and cues. | Theme authors |

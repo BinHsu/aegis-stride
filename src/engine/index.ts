@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { Input } from '../pose/processor'
 import type { Stage, ThemePack } from '../themes/schema'
-import { boulevard, loopLength, obstacle, release } from './meshBuilder'
+import { boulevard, loopLength, obstacle, release, shatter } from './meshBuilder'
 import { FramePacer } from './framePacer'
 import { Run } from './simulation'
 
@@ -19,6 +19,8 @@ export class World {
   private road = new T.Group()
   private ahead = new T.Group()
   private barrier = new T.Group()
+  private defeated?: T.Group
+  private brokenWall = false
   private stage?: Stage
   private run = new Run()
   private success = 0
@@ -77,9 +79,29 @@ export class World {
       this.scene.add(this.road, this.ahead)
     }
     const gate = run.gate
+    const previous = run.cue
     run.tick(dt, input, stage)
     this.success = Math.max(0, this.success - dt)
-    if (gate !== run.gate && !run.stumble) this.success = .8
+    if (gate !== run.gate && !run.stumble) {
+      this.success = .8
+      this.brokenWall = previous === 'one_two'
+      if (!this.reduced && (this.brokenWall || previous === 'jet')) {
+        this.defeated = this.barrier
+        this.barrier = new T.Group()
+      }
+    }
+    if (this.defeated) {
+      const t = ( .8 - this.success ) / .55
+      if (t >= 1) {
+        release(this.defeated)
+        this.defeated = undefined
+      } else {
+        if (this.brokenWall) shatter(this.defeated,dt)
+        else this.defeated.rotation.x = -t*Math.PI/2
+        this.defeated.scale.setScalar(1-t*t)
+        this.defeated.position.z -= dt*4
+      }
+    }
     if (changed || gate !== run.gate) {
       release(this.barrier)
       this.barrier = obstacle(stage, run.cue, asset(stage.obstacles[run.cue].recipe.glb))
@@ -87,7 +109,12 @@ export class World {
     }
     this.road.position.z = run.distance % loopLength
     this.ahead.position.z = this.road.position.z - loopLength
-    this.barrier.position.z = run.distance - run.gate
+    const enemy = run.cue === 'one_two' || run.cue === 'jet'
+    // Keep the target fully in view through the late recovery window.
+    this.barrier.position.z = Math.min(enemy ? -4 : Infinity, run.distance - run.gate)
+    this.barrier.rotation.z = run.hp === 50 ? -.14 : 0
+    this.barrier.position.y = run.hp === 50 ? .42 : 0
+    if (run.hp === 50) this.barrier.position.z -= .55
 
     const camera = this.camera
     const motion = this.reduced ? 0 : 1
@@ -109,6 +136,7 @@ export class World {
     camera.updateProjectionMatrix()
     this.renderer.render(this.scene, camera)
     return {
+      wallHP: this.success && this.brokenWall ? 0 : run.prompt === 'one_two' ? run.hp : undefined,
       chapter: stage, chapterIndex: this.pack.stages.indexOf(stage), crossed: gate !== run.gate, scale, inferenceHz, bestCombo: run.bestCombo,
       distance: run.distance, cleared: run.cleared, combo: run.combo, y: camera.position.y,
       fov: camera.fov, stage: stage.title, prompt: run.prompt, hit: run.stumble > 0, success: this.success > 0,
@@ -119,6 +147,7 @@ export class World {
     release(this.road)
     release(this.ahead)
     release(this.barrier)
+    if (this.defeated) release(this.defeated)
     this.lines.geometry.dispose()
     this.lines.material.dispose()
     this.renderer.dispose()
