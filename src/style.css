@@ -71,3 +71,7 @@ nav{z-index:1}
   100%{opacity:0}
 }
 @keyframes sparks{from{scale:.5}to{scale:1.8;opacity:0}}
+
+dialog{width:min(90vw,42rem);text-align:center}
+#victory{display:block;width:100%;max-height:48vh;position:static;margin:1rem auto;border-radius:.5rem}
+#summary{font-size:1.15rem;line-height:1.6;text-wrap:balance}

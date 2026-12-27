@@ -4,6 +4,7 @@ export type Input = {
   run: boolean
   sprint: boolean
   one_two: boolean
+  strike?: -1 | 1
   jump: boolean
   big_jump: boolean
   jet: boolean
@@ -39,6 +40,7 @@ export class Processor {
   private baseline?: { hip:number; width:number; height:number; offset:number }
   private steps:number[] = []
   private side = 0
+  private lifted = 0
   private arms = false
   private hadKnees = true
   private wings?:number
@@ -54,7 +56,7 @@ export class Processor {
 
   private resetCadence() {
     this.steps = []
-    this.side = 0
+    this.side = this.lifted = 0
     this.until.pair = -Infinity
   }
 
@@ -161,18 +163,22 @@ export class Processor {
       inFrame(a) && inFrame(b) ? (a.y-b.y)/base.width : 0
     const lift = arms ? t.pumpLift : t.kneeLift
     const gap = now-(this.steps.at(-1) ?? -Infinity)
+    let strike: Input['strike']
     if (Math.abs(delta) >= lift && gap >= t.debounce &&
         (gap > t.idle || Math.sign(delta) !== this.side)) {
       if (gap > t.idle) this.steps = []
       if (gap <= t.pairInterval) this.until.pair = now+t.pairHold
       this.steps.push(now)
-      this.side = Math.sign(delta)
+      this.side = delta > 0 ? 1 : -1
+      if (this.side !== this.lifted) strike = this.side as -1|1
     }
+    this.lifted = Math.abs(delta) >= lift ? Math.sign(delta) : 0
     const n = this.steps.length
     const run = n >= 2 && now-this.steps[n-1] <= t.idle
     const sprint = run && n >= t.sprintSteps &&
       now-this.steps[n-t.sprintSteps] <= t.sprintInterval*(t.sprintSteps-1)
     return this.previous = {
+      ...(strike ? {strike} : {}),
       run,sprint,lane,duck, jump:now<this.until.jump, big_jump:now<this.until.big,
       jet:now<this.until.jet, one_two:now<this.until.pair
     }

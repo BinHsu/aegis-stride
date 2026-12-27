@@ -12,6 +12,8 @@ for (const root of ['themes/public', 'themes/local']) {
       if (!dir.isDirectory() || !lstatSync(file).isFile()) throw Error('Expected regular pack.json')
       const pack = parsePack(readFileSync(file, 'utf8'), dir.name)
       if (ids.has(pack.id)) throw Error('Duplicate pack ID')
+      if (!pack.victory || pack.stages.some(stage=>!stage.story || !stage.music))
+        console.warn('Legacy pack defaults in use. Include victory, stage music and story (figures, jet, one_two) in new packs.')
       ids.add(pack.id)
       console.log(`${file} passed (${pack.stages.length} stages)`)
     } catch (error) {

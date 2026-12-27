@@ -26,7 +26,8 @@ function calibrated() {
 }
 test('standing still and same-side lifts cannot start a run',()=>{
   const p = calibrated()
-  for (let i=2100;i<=3000;i+=100)
+  assert.deepEqual(p.sample(pose(0,0,0.08),2100),{...idle(),strike:-1})
+  for (let i=2200;i<=3200;i+=100)
     assert.deepEqual(p.sample(pose(0,0,0.08),i),idle())
 })
 test('flickering knee visibility cannot turn opposite fixed lifts into steps',()=>{
@@ -35,7 +36,8 @@ test('flickering knee visibility cannot turn opposite fixed lifts into steps',()
   points[16].y = 0.4
   for (const [i,visibility] of [1,0,1,0,1,0,1,1,1].entries()) {
     Object.assign(points[25],{visibility})
-    assert.deepEqual(p.sample(points,2100+i*225),idle())
+    const {strike,...motion} = p.sample(points,2100+i*225)
+    assert.deepEqual(motion,idle())
   }
 })
 
@@ -49,7 +51,7 @@ test('arm pumps sustain cadence through isolated knee sightings until knees reco
     assert.equal(input.run,i>=1)
     assert.equal(input.sprint,i>=3)
   }
-  assert.deepEqual(p.sample(pose(0,0,0.08),3450),idle())
+  assert.deepEqual(p.sample(pose(0,0,0.08),3450),{...idle(),strike:-1})
   assert.ok(p.sample(pose(0,0,-0.08),3675).run)
 })
 
@@ -165,9 +167,10 @@ test('seated cadence requires alternating arm pumps and rewards speed',()=>{
   const p = seated()
   const left = upperBody(0.35)
   const right = upperBody(0.6,0.35)
-  p.sample(left,2100)
-  assert.equal(p.sample(left,2250).run,false)
+  assert.equal(p.sample(left,2100).strike,-1)
+  assert.deepEqual(p.sample(left,2250),idle())
   const pair = p.sample(right,2350)
+  assert.equal(pair.strike,1)
   assert.ok(pair.run && pair.one_two && !pair.sprint && !pair.jump)
   p.sample(left,2600)
   assert.ok(p.sample(right,2850).sprint)

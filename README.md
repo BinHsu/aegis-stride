@@ -55,8 +55,8 @@ If one is unavailable, follow the on-screen cues.
 | Lean left or right | Shift both shoulders sideways, then return to center. |
 | Jump / big jump | Quickly lift both wrists above your shoulders. Reach high overhead for a big jump. |
 | Duck | Dip both shoulders below their starting height. |
-| One-two | Make two quick alternating pumps. |
-| Glide | Spread your arms wide at shoulder height and hold through the strip. |
+| One-two | Alternate two arm pumps to take the wall from 100% HP to zero. |
+| Jet | Spread both arms at shoulder height until the villain falls. |
 
 ### Practice keys
 
@@ -65,7 +65,7 @@ If one is unavailable, follow the on-screen cues.
 | Run toggle / sprint | R / hold Shift |
 | Lean | A or D, or left/right arrows |
 | Jump / big jump | Space or W / X |
-| Duck / glide | S or down / F |
+| Duck / jet | S or down / F |
 | One-two | Q then E, or 1 then 2 |
 
 Choose `cyber-three-pigs` for three neon city chapters or

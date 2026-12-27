@@ -2,7 +2,7 @@ import type { Input } from '../pose/processor'
 import { hazards, type Hazard, type Stage } from '../themes/schema'
 
 export const cruise = 8, topSpeed = 12
-// Reserve a full glide section and two seconds to change pose, even
+// Reserve a five-unit buffer and two seconds to change pose, even
 // if a player accelerates to maximum speed immediately after a gate.
 export const spacing = (speed: number) => 5 + Math.max(2 * topSpeed, 3 * speed)
 
@@ -29,6 +29,9 @@ export class Run {
   gate = 18
   cue: Hazard = 'jump'
   prompt?: Hazard
+  hp = 100
+  private lastSide?: Input['strike']
+  private previousSide?: Input['strike']
   private grace = 0
   private credit = new Map<Hazard, number>()
 
@@ -46,6 +49,8 @@ export class Run {
       }
     }
     this.credit.set(this.cue, best - total)
+    this.hp = 100
+    this.lastSide = undefined
     this.gate += spacing(this.speed)
     this.prompt = undefined
     this.grace = 0
@@ -57,15 +62,24 @@ export class Run {
     this.speed += Math.sign(target - this.speed) * Math.min(18 * dt, Math.abs(target - this.speed))
     this.distance += this.speed * dt
     const offset = this.distance - this.gate
-    // Latch through speed changes until resolution, including the full glide strip.
+    // Consume edges even outside the cue so a held pose cannot score on entry.
+    const strike = input.strike !== this.previousSide ? input.strike : undefined
+    this.previousSide = input.strike
     const lead = Math.max(11, Math.min(14, this.speed * 1.4))
     if (-offset <= lead) this.prompt = this.cue
-    // A recent attempt counts, including a short recovery after crossing.
-    // Sample throughout the long floor strip so a single jump cannot clear it.
-    if (clears(this.cue, input)) this.grace = .42
-    else this.grace = Math.max(0, this.grace - dt)
-    if (offset < (this.cue === 'jet' ? -2.5 : 0)) return
-    if (this.grace && this.cue === 'jet' && offset < 2.5) return
+    if (this.cue === 'jet' || this.cue === 'one_two') {
+      if (!this.prompt) return
+      if (this.cue === 'one_two' && strike && strike !== this.lastSide) {
+        this.hp -= 50
+        this.lastSide = strike
+      }
+      this.grace = (this.cue === 'jet' ? input.jet : this.hp === 0) ? 1 : 0
+    } else {
+      // Other obstacles accept a recent attempt at the crossing.
+      if (clears(this.cue, input)) this.grace = .42
+      else this.grace = Math.max(0, this.grace - dt)
+      if (offset < 0) return
+    }
     if (!this.grace && offset < 1) return
     if (this.grace) {
       this.cleared++

@@ -1,6 +1,6 @@
 import { model } from './model'
 import * as T from 'three'
-import type { Hazard, Recipe, Stage } from '../themes/schema'
+import { resolveFigure, type Hazard, type Recipe, type Stage } from '../themes/schema'
 
 // Bake repeated pieces into one instanced draw per shape and surface.
 type Part = Recipe['parts'][number]
@@ -23,6 +23,8 @@ function batch(parts: Part[]) {
 }
 
 export function obstacle(stage: Stage, key: Hazard, url?: string) {
+  if (key === 'jet' || key === 'one_two')
+    return batch(resolveFigure(stage.story?.[key] ?? (key === 'jet' ? 'soldier' : 'shields')))
   const offsets = [[0,0,0]]
   if (key === 'left' || key === 'right') offsets.push([key === 'left' ? 2 : -2,0,0])
   const mesh = url && model(url,stage.obstacles[key].recipe,offsets)
@@ -36,7 +38,9 @@ export function obstacle(stage: Stage, key: Hazard, url?: string) {
 
 export const loopLength = 120
 export function boulevard(stage: Stage, url?: string) {
+  const cast = stage.story?.figures
   const offsets = Array.from({length:30},(_,i)=>[i%2 ? 5 : -5,0,16-8*Math.floor(i/2)])
+    .filter((_,i)=>!cast || Math.floor(i/2)%2===1)
   const mesh = url && model(url,stage.props,offsets)
   const parts: Part[] = []
   const box = (position: number[], size: number[], color: string, lit = false) =>
@@ -47,7 +51,13 @@ export function boulevard(stage: Stage, url?: string) {
     for (const sign of [-1,1]) {
       box([sign,.01,z], [.05,.02,4], stage.accent, true)
       box([3*sign,.08,z], [.14,.16,8], stage.accent, true)
-      if (!mesh) for (const p of stage.props.parts) {
+      if (cast && i%2===0) {
+        const actor = cast[(i/2 + (sign>0 ? 1 : 0))%cast.length]
+        for (const part of resolveFigure(actor)) {
+          const [x,y,d] = part.position
+          parts.push({...part,position:[sign*4.25+x,y,z+d]})
+        }
+      } else if (!mesh) for (const p of stage.props.parts) {
         const [x,y,d] = p.position
         parts.push({...p, position: [sign*(5+x),y,z+d]})
       }
@@ -68,6 +78,25 @@ export function boulevard(stage: Stage, url?: string) {
   const group = batch(parts)
   if (mesh) group.add(mesh)
   return group
+}
+
+// Each instanced part breaks away independently. Move backwards, away from the runner.
+export function shatter(group:T.Group, dt:number) {
+  for (const mesh of group.children) {
+    if (!(mesh instanceof T.InstancedMesh)) continue
+    const matrix = new T.Matrix4()
+    for (let i=0; i<mesh.count; i++) {
+      mesh.getMatrixAt(i,matrix)
+      const sign = matrix.elements[12] < 0 ? -1 : 1
+      matrix.elements[12] += sign*dt*(2+i%7)
+      matrix.elements[13] += dt*(i%9-2)
+      matrix.elements[14] -= dt*(i%5)
+      matrix.multiply(new T.Matrix4().makeRotationZ(sign*dt*5))
+      mesh.setMatrixAt(i,matrix)
+    }
+    mesh.instanceMatrix.needsUpdate = true
+    mesh.frustumCulled = false
+  }
 }
 
 export function release(group: T.Group) {

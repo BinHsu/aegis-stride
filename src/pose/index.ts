@@ -7,6 +7,7 @@ function keyboard() {
   let run = true
   let jump = -Infinity, big = -Infinity, pair = -Infinity, tap = -Infinity
   let side = ''
+  const strikes: (-1|1)[] = []
   function down(e:KeyboardEvent) {
     if (e.target instanceof HTMLInputElement && (e.code === 'Space' || e.code.startsWith('Arrow'))) return
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
@@ -19,13 +20,15 @@ function keyboard() {
     const next = ['KeyQ','Digit1'].includes(e.code) ? 'L'
       : ['KeyE','Digit2'].includes(e.code) ? 'R' : ''
     if (next) {
+      // Preserve both taps even when a render frame spans the entire pair.
+      if (strikes.length < 2) strikes.push(next === 'L' ? -1 : 1)
       if (side !== next && now-tap <= t.pairInterval) pair = now+t.pairHold
       side = next
       tap = now
     }
   }
   const up = (e:KeyboardEvent) => keys.delete(e.code)
-  const reset = () => keys.clear()
+  const reset = () => { keys.clear(); strikes.length = 0 }
   window.addEventListener('keydown',down)
   window.addEventListener('keyup',up)
   window.addEventListener('blur',reset)
@@ -36,7 +39,7 @@ function keyboard() {
       const right = keys.has('KeyD') || keys.has('ArrowRight')
       return {
         run, sprint:run && (keys.has('ShiftLeft') || keys.has('ShiftRight')),
-        one_two:now<pair, jump:now<jump, big_jump:now<big,
+        strike:strikes.shift(), one_two:now<pair, jump:now<jump, big_jump:now<big,
         jet:keys.has('KeyF'), duck:keys.has('KeyS') || keys.has('ArrowDown'),
         lane:left ? -1 : right ? 1 : 0
       }

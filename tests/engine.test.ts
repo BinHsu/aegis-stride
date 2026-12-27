@@ -104,3 +104,48 @@ test('prompts start near each gate and stay latched through changes in pace',()=
     }
   }
 })
+
+test('jet defeats the visible target on a single frame with no hold',()=>{
+  const run = new Run()
+  run.cue = 'jet'
+  run.gate = 10
+  run.tick(.01,{...jogging,jet:true},stage)
+  assert.equal(run.cleared,1)
+  assert.equal(run.combo,1)
+  assert.ok(run.gate>10)
+  for (let i=0;i<15;i++) run.tick(.1,jogging,stage)
+  assert.equal(run.cleared,1)
+  assert.equal(run.stumble,0)
+})
+
+test('wall takes two alternating edges, ignoring held, stale and same-side inputs',()=>{
+  const run = new Run()
+  run.cue = 'one_two'
+  const left = {...jogging,one_two:true,strike:-1 as const}
+  run.tick(.1,left,stage)
+  run.gate = 10
+  run.tick(.1,left,stage)
+  assert.equal(run.hp,100)
+  run.tick(.1,jogging,stage)
+  run.tick(.1,left,stage)
+  assert.equal(run.hp,50)
+  run.tick(.1,left,stage)
+  run.tick(.1,jogging,stage)
+  run.tick(.1,left,stage)
+  assert.equal(run.hp,50)
+  run.tick(.1,{...left,strike:1},stage)
+  assert.equal(run.cleared,1)
+  assert.equal(run.hp,100)
+  assert.equal(run.prompt,undefined)
+})
+
+test('a held one_two flag cannot clear a wall and partial damage resets after a miss',()=>{
+  const run = new Run()
+  run.cue = 'one_two'
+  run.gate = 1
+  run.tick(.1,{...jogging,strike:1},stage)
+  for (let i=0;i<5;i++) run.tick(.1,{...jogging,one_two:true},stage)
+  assert.equal(run.cleared,0)
+  assert.ok(run.stumble>0)
+  assert.equal(run.hp,100)
+})
