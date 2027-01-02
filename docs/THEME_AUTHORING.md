@@ -16,7 +16,11 @@ run `APP_BASE=/aegis-stride/ npm run build` and preview with the same base.
 > docs/THEME_AUTHORING.md and the public pack. Choose a fresh lowercase slug.
 > Write only themes/local/<slug>/pack.json. Never overwrite existing work,
 > stage files, fetch assets, upload data or change engine code. Use three
-> distinct chapters at 0, 0.33 and 0.66. Vary palette, prop silhouettes,
+> distinct v2 zones at 0, 0.33 and 0.66. Sketch a landmark silhouette,
+> atmosphere and mood for each before writing JSON. Use seeded prop sets
+> and an overhead entrance. Choose a local tempo and scale per zone.
+> Use archetypes and mood only. Avoid protected names, characters, costumes,
+> logos and music, including recognizable melodies. Vary prop silhouettes,
 > obstacle materials, cue pitches and weights. Make jump heights readable,
 > keep the duck opening clear, show directional arrows on blockers and
 > leave the path through rhythm and sprint gates open. Use original shapes
@@ -25,7 +29,7 @@ run `APP_BASE=/aegis-stride/ npm run build` and preview with the same base.
 
 ## Contract
 
-All objects are closed. All fields are required except `glb`, stage `music` (including its fields) and stage `backdrop` (either `city`, the default, or `forest`). Colors are
+The following fields describe the original format. All objects are closed. All fields are required except `glb`, stage `music` (including its fields) and stage `backdrop` (either `city`, the default, or `forest`). Colors are
 six-digit hexadecimal strings with a leading #. Titles are 1–80 UTF-16
 units with visible content, no angle brackets or ASCII controls.
 
@@ -36,7 +40,7 @@ units with visible content, no angle brackets or ASCII controls.
   increasing below 1), colors `sky`, `fog`, `track`, `accent`, numeric
   `light` intensity 0.2–3, `props` (one repeated Recipe), and `obstacles`
   with all eight keys below. The shipped M3 `grimm-snow-white-montage`
-  uses forest backdrops. Each antagonist from the 1812 tale gets a new stage and hazard mix.
+  uses forest backdrops. Each zone has a different landmark and hazard mix.
 - **Music** is an optional stage object. For example, add
   `"music": {"bpm": 108, "scale": "minor"}` alongside `start`.
   Set `bpm` to a number from 60 to 200 and `scale` to `"major"` or
@@ -79,3 +83,52 @@ keep builds private too. Use data only. Never include scripts, remote URLs,
 personal information or camera frames. Public packs require public-domain
 source material and original art dedicated to the public domain. The
 Cyberpunk Three Little Pigs pack is dedicated under CC0 1.0.
+
+## Version 2 scenery
+
+Keep the original fields, including a fallback props recipe. Add `"version": 2`
+to the pack and choose any of the stage fields below. Without a version,
+the original schema and renderer apply. See [Sunwheel Pier](../themes/public/clockwork-fairground/pack.json)
+for a complete example. Public scenes use local procedural parts only.
+
+- `seed` is an integer from 1 to 99999 (default 1). It controls placement,
+  ridgelines and particles independently of gameplay.
+- `atmosphere` sets the gradient with `top` and `horizon` colors. The stage
+  fog color blends from `near` (0–30 m) to `far` (40–100 m). The sun or
+  moon uses `color` and a nonzero `direction` vector pointing toward the
+  light (three components within ±100). Optional `bloom` and `vignette`
+  range from 0 to 1 and default to zero. Bloom controls small additive halos.
+  Supply `particles` with a `kind` of snow, embers, bubbles, fireflies or
+  confetti, integer `density` of 0–300 and `speed` of 0–3.
+- `landmarks` contains 1–3 objects with `distance` (5–10000 m from chapter
+  entry) and `parts`. These pass once. Allow enough running time to reach them.
+- `gates` holds `parts` and an `interval` of 32–240 m. The first entrance
+  stands 8 m ahead. Keep all decorations visibly different from action cues.
+- `propSets` replaces repeated props and the legacy backdrop with 1–8 sets.
+  Each has `parts`, `side` (left, right or both), relative `weight` (1–10),
+  `spacingJitter` (0–2 m), `scaleJitter` (0–0.25) and `rotation` (0–π).
+  Each side draws independently every 8 m at x = ±6 m. Jitters and yaw
+  are sampled symmetrically about zero, with scale centered on 1.
+
+For these three decorative recipes, use the original part fields or add
+`sphere` and `torus` shapes (ring in XY, size includes its rim). Optional
+`rotation` uses XYZ radians within ±2π. Positive `emissive` (0–4) selects a
+self-lit surface. Optional `animation` has `kind` (spin around local Z, bob
+vertically, or sway around local Z) and `speed` (0–4 radians/s). Compose an
+arch from posts and a lintel or rotated segments. Motion reduction freezes
+these animations, particle drift, panorama rotation and camera embellishments.
+
+Use 1–128 parts for landmarks and gates, 1–32 for prop sets. Each coordinate
+is within ±40 m and each dimension is 0.01–40 m. Landmark and gate parts must
+stay outside ±3.5 m or above 5 m throughout motion. Rotated, spinning and
+swaying parts reserve half the 3D diagonal in every direction. Bob adds 0.25 m
+of vertical clearance. For props, keep the XZ center radius plus half the
+XZ diagonal (3D for rotated or swinging parts) within 2.3 m, and absolute Y
+plus half the height within 10 m. Obstacle recipes retain the original rules.
+
+Run `node scripts/scenes.mjs` with Chrome and local pose assets installed.
+Pass public slugs to select other packs. The script saves entry screenshots
+under `.scene-review/` or `SMOKE_DIR`. It runs pose inference on Chrome's
+synthetic video while scripted inputs move the runner. After 30 warmup frames
+it averages draw calls and frame intervals over 60 frames and prints the final
+render scale and inference target. Compare on the same machine and viewport.

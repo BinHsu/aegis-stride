@@ -1,3 +1,4 @@
+import { layout, depth, scenery } from '../src/engine/scenery'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -77,4 +78,72 @@ test('existing packs need no music and each stage may override either default',(
     Object.assign(pack.stages[0],{music})
     assert.throws(()=>parsePack(JSON.stringify(pack)),/stages\[0\].music/)
   }
+})
+
+const fair = readFileSync('themes/public/clockwork-fairground/pack.json','utf8')
+test('only v2 opts in to scenery and both showcases exercise every layer',()=>{
+  assert.equal(parsePack(raw).version,undefined)
+  for (const data of [grimm,fair]) {
+    const pack = parsePack(data)
+    assert.equal(pack.version,2)
+    assert.deepEqual(pack.stages.map(s=>s.start),[0,.25,.5,.75])
+    for (const s of pack.stages) {
+      assert.ok(s.atmosphere && s.gates && s.landmarks?.length && s.propSets?.length)
+      assert.ok(s.music?.bpm && s.music.scale)
+    }
+    delete pack.version
+    assert.throws(()=>parsePack(JSON.stringify(pack)),/Invalid/)
+  }
+})
+
+test('scenery layout is repeatable, side aware and independent of simulation',()=>{
+  const stage = parsePack(fair).stages[0]
+  const parts = layout(stage)
+  assert.deepEqual(layout(stage),parts)
+  assert.notDeepEqual(layout({...stage,seed:42}),parts)
+  const only = {...stage.propSets![0],side:'right' as const}
+  const roadside = layout({...stage,propSets:[only]}).filter(p=>p.yaw!==undefined)
+  assert.equal(roadside.length,18*only.parts.length)
+  assert.ok(roadside.every(p=>p.position[0]>3))
+  const landmark = parts.find(p=>!p.period)!
+  assert.ok(depth(landmark,0)<0)
+  assert.ok(depth(landmark,500)>100)
+  for (const p of parts) if (p.period) {
+    assert.ok(Math.abs(depth(p,0)-depth(p,p.period))<1e-9)
+  }
+})
+
+test('motion is deterministic and a frozen clock preserves transforms',()=>{
+  const scene = scenery(parsePack(fair).stages[0])
+  const matrices = ()=>scene.group.children.map(mesh=>
+    'instanceMatrix' in mesh ? Array.from((mesh.instanceMatrix as {array:Float32Array}).array) : [])
+  scene.update(0,0)
+  const before = matrices()
+  scene.update(0,1)
+  assert.notDeepEqual(matrices(),before)
+  scene.update(0,0)
+  assert.deepEqual(matrices(),before)
+})
+
+const invalidScenery:Record<string,(p:ThemePack)=>void> = {
+  'unknown version':p=>Object.assign(p,{version:3}),
+  'reversed fog':p=>p.stages[0].atmosphere!.far=5,
+  'missing sun':p=>p.stages[0].atmosphere!.direction=[0,0,0],
+  'fractional density':p=>p.stages[0].atmosphere!.particles.density=1.5,
+  'external source':p=>Object.assign(p.stages[0].atmosphere!,{url:'external'}),
+  'no landmarks':p=>p.stages[0].landmarks=[],
+  'four landmarks':p=>p.stages[0].landmarks=Array(4).fill(p.stages[0].landmarks![0]),
+  'unsafe yaw':p=>p.stages[0].propSets![0].rotation=4,
+  'oversize prop':p=>p.stages[0].propSets![0].parts[0].size=[5,5,5],
+  'dense gates':p=>p.stages[0].gates!.interval=1,
+  'overhead bob':p=>p.stages[0].gates!.parts=[{shape:'box',position:[0,5.5,0],size:[8,1,1],
+    color:'#ffffff',animation:{kind:'bob',speed:1}}],
+  'rotating post':p=>p.stages[0].landmarks![0].parts=[{shape:'box',position:[4,3,0],size:[1,6,1],
+    color:'#ffffff',rotation:[0,0,1]}],
+  'hazard animation':p=>p.stages[0].obstacles.jump.recipe.parts[0].animation={kind:'spin',speed:1}
+}
+for (const [name,mutate] of Object.entries(invalidScenery)) test('reject '+name,()=>{
+  const pack = parsePack(fair)
+  mutate(pack)
+  assert.throws(()=>parsePack(JSON.stringify(pack)),/Invalid/)
 })

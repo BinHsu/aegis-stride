@@ -70,7 +70,9 @@ If one is unavailable, follow the on-screen cues.
 
 Choose `cyber-three-pigs` for three neon city chapters or
 `grimm-snow-white-montage` for four chapters from the deep forest to
-the glass casket. The Grimm pack draws on the 1812 tale. Its original
+the glass casket. Choose `clockwork-fairground` for four original zones
+featuring a wheel, carousel, balloon regatta and clock tower.
+The Grimm pack draws on the 1812 tale. Both showcase packs’ original
 geometry and pack data are dedicated to the public domain under CC0 1.0.
 
 ## Make a world
@@ -100,8 +102,12 @@ engine, install Playwright WebKit with `npx playwright-core install webkit`
 and use `WEBKIT=1 npm run smoke`. Set `APP_BASE=/aegis-stride/` for both
 build and smoke to check a static subpath. These checks use synthetic video.
 
-For screenshots, run `npm run dev -- --host 127.0.0.1` on port 5173.
-In another terminal run `node scripts/visual.mjs`. It exercises both worlds
+Run `node scripts/scenes.mjs` for the eight v2 chapter screenshots and
+frame timing with synthetic video. See the [authoring guide](docs/THEME_AUTHORING.md)
+for the measurement procedure.
+
+For gameplay screenshots, run `npm run dev -- --host 127.0.0.1` on port 5173.
+In another terminal run `node scripts/visual.mjs`. It exercises the city and Grimm packs
 with keyboard Practice and simulated seated arm pumps, advancing game time
 in 100 ms steps. Review the PNGs in `node_modules/visual` or set `SMOKE_DIR`
 to another private directory. Test actual framing and audio on real hardware.

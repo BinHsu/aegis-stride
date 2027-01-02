@@ -28,6 +28,7 @@ function describe() {
   el('pig').style.display = city ? '' : 'none'
   el('landscape').style.display = city ? 'none' : ''
 }
+if (packs.has('cyber-three-pigs')) picker.value = 'cyber-three-pigs'
 picker.onchange = describe
 describe()
 

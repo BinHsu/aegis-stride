@@ -154,16 +154,20 @@ member, and add its rows here in the same change.
 | `src/pose/processor.ts` | Landmark calibration and action classification. | Input developers |
 | `src/engine/framePacer.ts` | Render scale and pose inference pacing. | Engine developers |
 | `src/engine/audio.ts` | Per-run music, local voice cues, effects and audio cleanup. | Engine developers |
+| `src/engine/scenery.ts` | Seeded scenery, placement, instancing and motion. | Engine developers |
+| `src/engine/atmosphere.ts` | Layered horizon, lighting, particles and halos. | Engine developers |
 | `src/engine/index.ts` | Three.js renderer, camera damping and chapter changes. | Engine developers |
 | `src/engine/simulation.ts` | Movement, hazard selection, collisions and scoring. | Engine developers |
 | `src/engine/meshBuilder.ts` | Instanced track sections and obstacle meshes. | Engine developers |
 | `src/engine/model.ts` | Embedded GLB triangle reader and recipe fitting. | Engine developers |
 | `src/themes/schema.ts` | Pack types and validation rules. | Theme authors |
 | `themes/public/cyber-three-pigs/pack.json` | Three-stage public showcase data. | Theme authors |
+| `themes/public/clockwork-fairground/pack.json` | Four original fairground zones. | Theme authors |
 | `themes/public/grimm-snow-white-montage/pack.json` | Four-stage Grimm montage with procedural scenery and cues. | Theme authors |
 | `scripts/assets.mjs` | Prepare local model and runtime assets for inference. | Developers |
 | `scripts/validate.ts` | Validate public and local packs and reject duplicate IDs. | Theme authors |
-| `scripts/visual.mjs` | Local dev visual matrix for both public packs using simulated seated input. | Testers |
+| `scripts/visual.mjs` | Local dev visual matrix for the city and Grimm packs using simulated seated input. | Testers |
+| `scripts/scenes.mjs` | Chapter screenshots and frame pacing with synthetic video. | Testers |
 | `scripts/smoke.mjs` | Browser gameplay and network checks. | Testers |
 | `tests/framePacer.test.ts` | Frame pacing and spike recovery tests. | Testers |
 | `tests/audio.test.ts` | Audio scheduling, controls, voice selection and teardown checks. | Testers |
