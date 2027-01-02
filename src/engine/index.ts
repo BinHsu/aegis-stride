@@ -3,6 +3,8 @@ import type { Input } from '../pose/processor'
 import type { Stage, ThemePack } from '../themes/schema'
 import { boulevard, loopLength, obstacle, release } from './meshBuilder'
 import { FramePacer } from './framePacer'
+import { scenery } from './scenery'
+import { atmosphere } from './atmosphere'
 import { Run } from './simulation'
 
 const assets = import.meta.glob<string>('../../themes/local/*/*.glb', {
@@ -19,6 +21,11 @@ export class World {
   private road = new T.Group()
   private ahead = new T.Group()
   private barrier = new T.Group()
+  private decor?: ReturnType<typeof scenery>
+  private weather?: ReturnType<typeof atmosphere>
+  private chapterStart = 0
+  private time = 0
+  private vignette = document.createElement('div')
   private stage?: Stage
   private run = new Run()
   private success = 0
@@ -30,6 +37,9 @@ export class World {
 
   constructor(private canvas: HTMLCanvasElement, private pack: ThemePack, private reduced: boolean) {
     this.renderer = new T.WebGLRenderer({canvas, powerPreference:'high-performance'})
+    this.vignette.style.cssText = 'position:fixed;inset:0;pointer-events:none'
+    canvas.after(this.vignette)
+    this.renderer.outputColorSpace = T.SRGBColorSpace
     this.scene.background = this.sky
     this.scene.fog = this.fog
     this.camera.position.y = 1.65
@@ -72,8 +82,19 @@ export class World {
       this.stage = stage
       release(this.road)
       release(this.ahead)
-      this.road = boulevard(stage, asset(stage.props.glb))
-      this.ahead = boulevard(stage, asset(stage.props.glb))
+      if (this.decor) release(this.decor.group)
+      this.chapterStart = run.distance
+      this.time = 0
+      this.decor = scenery(stage)
+      this.weather = stage.atmosphere ? atmosphere(stage,this.decor) : undefined
+      this.scene.add(this.decor.group)
+      this.renderer.toneMapping = stage.atmosphere ? T.ACESFilmicToneMapping : T.NoToneMapping
+      this.fog.near = stage.atmosphere?.near ?? 9
+      this.fog.far = stage.atmosphere?.far ?? 78
+      this.vignette.style.background = stage.atmosphere?.vignette
+        ? `radial-gradient(ellipse,transparent 45%,rgba(0,0,0,${stage.atmosphere.vignette}) 100%)` : ''
+      this.road = stage.propSets ? new T.Group() : boulevard(stage, asset(stage.props.glb))
+      this.ahead = stage.propSets ? new T.Group() : boulevard(stage, asset(stage.props.glb))
       this.scene.add(this.road, this.ahead)
     }
     const gate = run.gate
@@ -85,6 +106,10 @@ export class World {
       this.barrier = obstacle(stage, run.cue, asset(stage.obstacles[run.cue].recipe.glb))
       this.scene.add(this.barrier)
     }
+    const distance = run.distance-this.chapterStart
+    if (!this.reduced) this.time += dt
+    this.decor?.update(distance,this.time)
+    this.weather?.(distance,this.time,this.reduced)
     this.road.position.z = run.distance % loopLength
     this.ahead.position.z = this.road.position.z - loopLength
     this.barrier.position.z = run.distance - run.gate
@@ -116,11 +141,15 @@ export class World {
   }
 
   dispose() {
+    if (this.decor) release(this.decor.group)
+    this.vignette.remove()
     release(this.road)
     release(this.ahead)
     release(this.barrier)
     this.lines.geometry.dispose()
     this.lines.material.dispose()
+    // The next run reuses this canvas. Clear additive blending and the depth mask.
+    this.renderer.resetState()
     this.renderer.dispose()
   }
 }

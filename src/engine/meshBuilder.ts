@@ -73,10 +73,10 @@ export function boulevard(stage: Stage, url?: string) {
 export function release(group: T.Group) {
   group.removeFromParent()
   group.traverse(node => {
-    if (node instanceof T.InstancedMesh) {
+    if (node instanceof T.Mesh || node instanceof T.Points) {
       node.geometry.dispose()
       node.material.dispose()
-      node.dispose()
+      if (node instanceof T.InstancedMesh) node.dispose()
     }
   })
 }

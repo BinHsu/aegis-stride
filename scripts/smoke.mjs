@@ -67,7 +67,7 @@ try {
     assert(colors>20)
   }
   const options = await page.locator('#theme option').evaluateAll(items=>items.map(item=>item.value))
-  for (const id of ['cyber-three-pigs','grimm-snow-white-montage']) assert.ok(options.includes(id),id)
+  for (const id of ['cyber-three-pigs','grimm-snow-white-montage','clockwork-fairground']) assert.ok(options.includes(id),id)
   phase = 'practice'
   const upload = buffer => page.setInputFiles('#file',{name:'pack.json',mimeType:'application/json',buffer})
   await upload(Buffer.from('{}'))
